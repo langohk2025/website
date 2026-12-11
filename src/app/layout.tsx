@@ -3,6 +3,7 @@ import { Inter, Poppins } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { LanguageProvider } from '@/contexts/LanguageContext'
+import { ThemeProvider } from '@/contexts/ThemeContext'
 import { JsonLd } from '@/components/JsonLd'
 import {
   DEFAULT_OG_IMAGE,
@@ -11,6 +12,7 @@ import {
   SITE_URL,
 } from '@/lib/site'
 import { buildOrganizationGraph } from '@/lib/structured-data'
+
 
 const SUPPORT_WIDGET_SRC = 'https://operation.lango.ai/support-widget.js'
 
@@ -65,12 +67,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body className={`${inter.variable} ${poppins.variable} font-inter antialiased`}>
         <JsonLd data={buildOrganizationGraph()} />
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+        </ThemeProvider>
         {/* AI support chat bubble, served and managed by the operations hub (operation.lango.ai). */}
         <Script src={SUPPORT_WIDGET_SRC} strategy="lazyOnload" />
       </body>
