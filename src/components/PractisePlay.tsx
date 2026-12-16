@@ -266,14 +266,14 @@ export default function PractisePlay() {
     () => [
       {
         imagePosition: 'left' as const,
-        image: '/figma/screenshot-1.png',
+        image: '/figma/app/speaking.png',
         tabs: [
           {
             id: 'speaking',
             label: t('home.play.speaking.label'),
             title: t('home.play.speaking.title'),
             description: t('home.play.speaking.desc'),
-            image: '/figma/screenshot-1.png',
+            image: '/figma/app/speaking.png',
           },
           {
             id: 'pronunciation',
@@ -293,25 +293,28 @@ export default function PractisePlay() {
       },
       {
         imagePosition: 'right' as const,
-        image: '/figma/screenshot-2.png',
+        image: '/figma/app/progress.png',
         tabs: [
           {
             id: 'reward',
             label: t('home.play.reward.label'),
             title: t('home.play.reward.title'),
             description: t('home.play.reward.desc'),
+            image: '/figma/app/progress.png',
           },
           {
             id: 'ranking',
             label: t('home.play.ranking.label'),
             title: t('home.play.ranking.title'),
             description: t('home.play.ranking.desc'),
+            image: '/figma/app/progress.png',
           },
           {
             id: 'progress',
             label: t('home.play.progress.label'),
             title: t('home.play.progress.title'),
             description: t('home.play.progress.desc'),
+            image: '/figma/app/progress.png',
           },
         ],
       },
