@@ -61,8 +61,6 @@
   "home.about.ecosystem.title": "Lango 3.0 EcoSystem",
   "home.about.image_alt": "Rajah ekosistem Lango",
   "home.about.ticker.all_time_exercises": "{count} latihan telah diselesaikan secara keseluruhan",
-  "home.about.ticker.all_time_students": "{count} pelajar telah berlatih dengan Lango",
-  "home.about.ticker.schools": "{count} sekolah belajar dengan Lango",
   "home.about.ticker.week": "Dalam 7 hari lalu, {count} pelajar menjawab {answers} soalan",
   "home.about.ticker.month": "{count} latihan diselesaikan dalam 30 hari lalu",
   "home.about.ticker.today": "Hari ini, {students} pelajar menyelesaikan {count} latihan",

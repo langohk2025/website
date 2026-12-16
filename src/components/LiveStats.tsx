@@ -7,7 +7,6 @@ const STATS_URL = 'https://log.lango.ai/api/v1/public-stats'
 const REFRESH_MS = 60_000
 const ROTATE_MS = 4_500
 const FADE_MS = 450
-const SHOW_SCHOOLS = true
 
 type StatsRecord = Record<string, unknown>
 
@@ -60,13 +59,6 @@ function buildTickerMessages(data: StatsRecord, t: (key: string) => string) {
   const n = (key: string) => finiteCount(data[key])
   return [
     line(t, 'home.about.ticker.all_time_exercises', n('exercises_completed_all_time'), 1000),
-    line(t, 'home.about.ticker.all_time_students', n('students_all_time'), 100),
-    line(
-      t,
-      'home.about.ticker.schools',
-      SHOW_SCHOOLS ? n('schools_active_last_30_days') : 0,
-      2,
-    ),
     line(t, 'home.about.ticker.week', n('students_active_last_7_days'), 50, {
       answers: n('answers_last_7_days'),
     }),

@@ -61,8 +61,6 @@
   "home.about.ecosystem.title": "Lango 3.0 EcoSystem",
   "home.about.image_alt": "Lango စနစ် ပုံစံ",
   "home.about.ticker.all_time_exercises": "စုစုပေါင်း လေ့ကျင့်ခန်း {count} ခု ပြီးစီးပြီး",
-  "home.about.ticker.all_time_students": "ကျောင်းသား {count} ဦး Lango ဖြင့် လေ့ကျင့်ထားသည်",
-  "home.about.ticker.schools": "ကျောင်း {count} ကျောင်း Lango ကို အတူသုံးနေသည်",
   "home.about.ticker.week": "လွန်ခဲ့သော ၇ ရက်အတွင်း ကျောင်းသား {count} ဦး မေးခွန်း {answers} ခု ဖြေဆိုခဲ့သည်",
   "home.about.ticker.month": "လွန်ခဲ့သော ၃၀ ရက်အတွင်း လေ့ကျင့်ခန်း {count} ခု ပြီးစီးခဲ့သည်",
   "home.about.ticker.today": "ယနေ့ ကျောင်းသား {students} ဦး လေ့ကျင့်ခန်း {count} ခု ပြီးစီးခဲ့သည်",

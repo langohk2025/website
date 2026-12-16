@@ -61,8 +61,6 @@
   "home.about.ecosystem.title": "Lango 3.0 生態系統",
   "home.about.image_alt": "Lango 生態系統圖表",
   "home.about.ticker.all_time_exercises": "累計完成 {count} 個練習",
-  "home.about.ticker.all_time_students": "已有 {count} 位同學用 Lango 練習",
-  "home.about.ticker.schools": "{count} 間學校一齊用 Lango",
   "home.about.ticker.week": "過去 7 日，{count} 位同學作答 {answers} 條題目",
   "home.about.ticker.month": "過去 30 日完成 {count} 個練習",
   "home.about.ticker.today": "今日已有 {students} 位同學完成 {count} 個練習",
