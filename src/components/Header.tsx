@@ -4,10 +4,9 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X, Moon, Sun } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import LanguageSelector from '@/components/LanguageSelector'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { useTheme } from '@/contexts/ThemeContext'
 import { PageContainer } from '@/components/ui/section'
 import { PressableButton, PressableLink } from '@/components/ui/motion'
 import { Label2 } from '@/components/ui/typography'
@@ -28,7 +27,6 @@ export default function Header() {
   const { t } = useLanguage()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -64,14 +62,6 @@ export default function Header() {
               <div className="ml-1 shrink-0 border-l border-font-200/60 pl-1">
                 <LanguageSelector variant="nav" />
               </div>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Toggle dark mode"
-                className="pressable shrink-0 rounded-xl p-2 text-font-500 dark:text-font-200"
-              >
-                {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-              </button>
             </div>
           </nav>
 
@@ -104,16 +94,8 @@ export default function Header() {
               className="overflow-hidden bg-font-100 2xl:hidden"
             >
               <div className="flex flex-col gap-4 border-t border-font-200/60 py-4">
-                <div className="flex items-center justify-between px-3 py-2 2xl:hidden">
+                <div className="px-3 py-2 2xl:hidden">
                   <LanguageSelector variant="menu" />
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    aria-label="Toggle dark mode"
-                    className="pressable rounded-xl p-2 text-font-500 dark:text-font-200"
-                  >
-                    {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-                  </button>
                 </div>
                 {navLinks.map((link) => (
                   <Link
