@@ -314,7 +314,7 @@ export default function PractisePlay() {
             label: t('home.play.progress.label'),
             title: t('home.play.progress.title'),
             description: t('home.play.progress.desc'),
-            image: '/figma/app/tracking.png',
+            image: '/figma/app/progress-overview.png',
           },
         ],
       },
