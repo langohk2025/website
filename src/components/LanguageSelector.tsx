@@ -54,7 +54,6 @@ export default function LanguageSelector({ variant = 'default' }: LanguageSelect
       >
         <span className="inline-flex items-center gap-1.5">
           {showGlobe && <Globe className="h-4 w-4 shrink-0" />}
-          <span className="shrink-0">{currentLang.flag}</span>
           {showLabel && (
             <span className="font-medium">{currentLang.nativeName}</span>
           )}
@@ -89,7 +88,6 @@ export default function LanguageSelector({ variant = 'default' }: LanguageSelect
                   : 'text-font-500 hover:bg-bg-400'
               )}
             >
-              <span className="text-lg">{lang.flag}</span>
               <div className="flex-1">
                 <div className="text-sm font-medium">{lang.nativeName}</div>
                 <div className="text-xs text-font-400">{lang.name}</div>
