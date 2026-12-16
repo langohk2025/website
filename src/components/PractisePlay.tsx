@@ -10,7 +10,13 @@ import { H2, Label1, Label3, P1, P3 } from '@/components/ui/typography'
 import { springSnappy } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
-type Tab = { id: string; label: string; title: string; description: string }
+type Tab = {
+  id: string
+  label: string
+  title: string
+  description: string
+  image?: string
+}
 
 function TabPills({
   tabs,
@@ -87,6 +93,30 @@ function DotIndicator({
   )
 }
 
+function PhoneShot({
+  src,
+  alt,
+  priority,
+  sizes,
+}: {
+  src: string
+  alt: string
+  priority?: boolean
+  sizes: string
+}) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={1000}
+      height={2012}
+      className="h-auto w-full"
+      sizes={sizes}
+      priority={priority}
+    />
+  )
+}
+
 function FeatureBlock({
   section,
   showHeading,
@@ -102,6 +132,7 @@ function FeatureBlock({
   const reduceMotion = useReducedMotion()
   const activeIndex = section.tabs.findIndex((t) => t.id === activeTab)
   const tab = section.tabs[activeIndex] ?? section.tabs[0]
+  const imageSrc = tab.image ?? section.image
 
   const selectTabByIndex = (index: number) => {
     const next = section.tabs[index]
@@ -146,15 +177,22 @@ function FeatureBlock({
         </div>
 
         <div className="relative mx-auto w-full max-w-[322px]">
-          <Image
-            src={section.image}
-            alt={tab.title}
-            width={995}
-            height={2048}
-            className="h-auto w-full"
-            sizes="322px"
-            priority={groupId === 'play-1'}
-          />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={imageSrc}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(8px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-6px)' }}
+              transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <PhoneShot
+                src={imageSrc}
+                alt={tab.title}
+                sizes="322px"
+                priority={groupId === 'play-1' && activeIndex === 0}
+              />
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <DotIndicator
@@ -173,15 +211,22 @@ function FeatureBlock({
         )}
       >
         <div className="relative mx-auto w-full max-w-[409px] shrink-0">
-          <Image
-            src={section.image}
-            alt={tab.title}
-            width={995}
-            height={2048}
-            className="h-auto w-full"
-            sizes="409px"
-            priority={groupId === 'play-1'}
-          />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={imageSrc}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(8px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-6px)' }}
+              transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <PhoneShot
+                src={imageSrc}
+                alt={tab.title}
+                sizes="409px"
+                priority={groupId === 'play-1' && activeIndex === 0}
+              />
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <div className="flex w-full min-w-0 flex-1 flex-col gap-10">
@@ -228,18 +273,21 @@ export default function PractisePlay() {
             label: t('home.play.speaking.label'),
             title: t('home.play.speaking.title'),
             description: t('home.play.speaking.desc'),
+            image: '/figma/screenshot-1.png',
           },
           {
             id: 'pronunciation',
             label: t('home.play.pronunciation.label'),
             title: t('home.play.pronunciation.title'),
             description: t('home.play.pronunciation.desc'),
+            image: '/figma/app/pronunciation.png',
           },
           {
             id: 'vocabulary',
             label: t('home.play.vocabulary.label'),
             title: t('home.play.vocabulary.title'),
             description: t('home.play.vocabulary.desc'),
+            image: '/figma/app/vocabulary.png',
           },
         ],
       },
