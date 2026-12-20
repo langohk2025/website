@@ -6,7 +6,7 @@ import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { PageContainer } from '@/components/ui/section'
 import { Label2, P3 } from '@/components/ui/typography'
-import { INTERNATIONAL_SCHOOLS_PATH, SPM_EXAM_PATH, TRUST_PATH } from '@/lib/site'
+import { INTERNATIONAL_SCHOOLS_PATH, MANDARIN_PATH, SPM_EXAM_PATH, TRUST_PATH } from '@/lib/site'
 
 const socialLinks = [
   { href: 'https://www.instagram.com/lango_learning/', label: 'Instagram', icon: Instagram },
@@ -19,6 +19,7 @@ const quickLinks = [
   { href: '/#about', labelKey: 'nav.about' },
   { href: '/product', labelKey: 'nav.product_short' },
   { href: INTERNATIONAL_SCHOOLS_PATH, labelKey: 'nav.international_schools' },
+  { href: MANDARIN_PATH, labelKey: 'nav.languages' },
   { href: SPM_EXAM_PATH, labelKey: 'nav.spm_exam' },
   { href: '/storyworld', labelKey: 'nav.storyworld' },
   { href: '/news', labelKey: 'nav.news' },

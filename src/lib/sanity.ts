@@ -3,7 +3,8 @@ import imageUrlBuilder from '@sanity/image-url'
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
 import type { NewsArticle, SanityNewsDocument } from './sanity.locales'
 import { sanityLocalizedToApp } from './sanity.locales'
-import { getStaticNewsArticles } from './static-news'
+import { getAlwaysIncludedStaticNewsArticles, getStaticNewsArticles } from './static-news'
+import { getNewsTextOverride } from '@/data/news-localizations'
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production'
@@ -59,15 +60,20 @@ function mapStaticNews(): NewsArticle[] {
   return getStaticNewsArticles()
 }
 
+function sortNewsByDate(articles: NewsArticle[]): NewsArticle[] {
+  return articles.sort((first, second) => Date.parse(second.date) - Date.parse(first.date))
+}
+
 function mapSanityNews(doc: SanityNewsDocument): NewsArticle {
+  const textOverride = getNewsTextOverride(doc.slug.current)
   const imageSrc = doc.image
     ? urlForImage(doc.image)?.width(1200).height(800).fit('crop').url() ?? '/news-1.jpg'
     : '/news-1.jpg'
 
   return {
     slug: doc.slug.current,
-    title: sanityLocalizedToApp(doc.title),
-    excerpt: sanityLocalizedToApp(doc.excerpt),
+    title: textOverride?.title ?? sanityLocalizedToApp(doc.title),
+    excerpt: textOverride?.excerpt ?? sanityLocalizedToApp(doc.excerpt),
     body: sanityLocalizedToApp(doc.body),
     date: doc.publishedAt,
     author: doc.author ?? 'Lango Team',
@@ -88,7 +94,7 @@ export async function getAllNewsArticles(): Promise<NewsArticle[]> {
     if (!docs.length) {
       return mapStaticNews()
     }
-    return docs.map(mapSanityNews)
+    return sortNewsByDate([...getAlwaysIncludedStaticNewsArticles(), ...docs.map(mapSanityNews)])
   } catch (error) {
     console.error('Failed to fetch news from Sanity:', error)
     return mapStaticNews()

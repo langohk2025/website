@@ -1,6 +1,7 @@
 import type { LanguageCode } from './languages'
 import type { LocalizedValue, NewsArticle } from './sanity.locales'
 import { newsItems } from '@/data/news'
+import { getNewsTextOverride } from '@/data/news-localizations'
 import en from '@/translations/en.json'
 import zhTW from '@/translations/zh-TW.json'
 import zhCN from '@/translations/zh-CN.json'
@@ -20,6 +21,7 @@ const translationMap: Record<LanguageCode, Record<string, string>> = {
 }
 
 const staticDateIso: Record<number, string> = {
+  8: '2026-09-03T00:00:00.000Z',
   1: '2024-12-07T00:00:00.000Z',
   2: '2025-05-15T00:00:00.000Z',
   3: '2025-04-25T00:00:00.000Z',
@@ -41,15 +43,25 @@ function localizedFromKey(key: string): LocalizedValue {
 }
 
 export function getStaticNewsArticles(): NewsArticle[] {
-  return newsItems.map((item) => ({
+  return newsItems.map((item) => {
+    const textOverride = getNewsTextOverride(String(item.id))
+    return {
     slug: String(item.id),
-    title: localizedFromKey(item.titleKey),
-    excerpt: localizedFromKey(item.excerptKey),
+    title: Object.keys(textOverride?.title ?? {}).length ? textOverride!.title : localizedFromKey(item.titleKey),
+    excerpt: Object.keys(textOverride?.excerpt ?? {}).length ? textOverride!.excerpt : localizedFromKey(item.excerptKey),
     date: staticDateIso[item.id] ?? item.date,
     author: item.author,
     categoryKey: item.categoryKey,
     imageSrc: item.imageSrc,
     href: item.href,
+    openInDetail: item.openInDetail,
+    body: textOverride?.body ?? item.body,
     source: 'static' as const,
-  }))
+    }
+  })
+}
+
+export function getAlwaysIncludedStaticNewsArticles(): NewsArticle[] {
+  const alwaysIncludedIds = new Set(newsItems.filter((item) => item.alwaysInclude).map((item) => item.id))
+  return getStaticNewsArticles().filter((item) => alwaysIncludedIds.has(Number(item.slug)))
 }

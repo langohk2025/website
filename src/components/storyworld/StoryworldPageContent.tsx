@@ -8,6 +8,7 @@ import {
   storyworldCharacters,
   storyworldStoryline,
 } from '@/data/storyworld'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { PageContainer, Section } from '@/components/ui/section'
 import { H4, Label1, Label4, ProductBody } from '@/components/ui/typography'
 import { Reveal } from '@/components/ui/motion'
@@ -16,6 +17,7 @@ import { springUI } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 export function StoryworldPageContent() {
+  const { t } = useLanguage()
   const [activeId, setActiveId] = useState(defaultCharacterId)
   const activeCharacter =
     storyworldCharacters.find((character) => character.id === activeId) ??
@@ -28,13 +30,11 @@ export function StoryworldPageContent() {
           <div className="flex w-full flex-col items-center gap-16 lg:gap-20">
             <Reveal className="relative z-10 flex w-full flex-col items-center gap-3 text-center">
               <h1 className="font-poppins text-[50px] font-semibold leading-[1.5] tracking-[-0.55px] text-font-500">
-                <span className="block">Learning Through</span>
-                <span className="block">Stories, Characters, and Adventures</span>
+                <span className="block">{t('storyworld.hero.title_line1')}</span>
+                <span className="block">{t('storyworld.hero.title_line2')}</span>
               </h1>
               <Label4 as="p" className="max-w-[858px] text-font-400">
-                Lango turns language learning into missions and story journeys. Learners
-                practise vocabulary, pronunciation, dialogue, and communication through
-                memorable characters and interactive scenarios.
+                {t('storyworld.hero.subtitle')}
               </Label4>
             </Reveal>
 
@@ -53,7 +53,7 @@ export function StoryworldPageContent() {
                             onMouseEnter={() => setActiveId(character.id)}
                             onFocus={() => setActiveId(character.id)}
                             onClick={() => setActiveId(character.id)}
-                            aria-label={`View ${character.name}`}
+                            aria-label={`${t('storyworld.character.view')} ${character.name}`}
                             aria-pressed={isActive}
                             animate={{
                               scale: isActive ? 1.12 : 1,
@@ -106,7 +106,7 @@ export function StoryworldPageContent() {
                         <Label1 as="h2" className="text-font-400">
                           {activeCharacter.name}
                         </Label1>
-                        <ProductBody>{activeCharacter.bio}</ProductBody>
+                        <ProductBody>{t(activeCharacter.bioKey)}</ProductBody>
                       </motion.div>
                     </AnimatePresence>
                   </div>
@@ -117,8 +117,8 @@ export function StoryworldPageContent() {
 
           <Reveal className="flex w-full flex-col items-center justify-between gap-y-12 lg:flex-row lg:items-center">
             <div className="flex max-w-[475px] flex-col gap-1">
-              <H4>{storyworldStoryline.title}</H4>
-              <ProductBody>{storyworldStoryline.description}</ProductBody>
+              <H4>{t(storyworldStoryline.titleKey)}</H4>
+              <ProductBody>{t(storyworldStoryline.descKey)}</ProductBody>
             </div>
 
             <div

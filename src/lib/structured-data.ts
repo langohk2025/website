@@ -1,5 +1,6 @@
 import en from '@/translations/en.json'
 import { internationalFaqs } from '@/data/international-schools'
+import { mandarinFaqs } from '@/data/mandarin'
 import { spmFaqs } from '@/data/spm-exam'
 import { trustFaqs } from '@/data/trust'
 import { absoluteUrl, ORGANIZATION, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
@@ -52,6 +53,13 @@ export function buildOrganizationGraph() {
 
 export function getSpmFaqEntries(): FaqEntry[] {
   return spmFaqs.map(({ questionKey, answerKey }) => ({
+    question: en[questionKey as keyof typeof en] ?? questionKey,
+    answer: en[answerKey as keyof typeof en] ?? answerKey,
+  }))
+}
+
+export function getMandarinFaqEntries(): FaqEntry[] {
+  return mandarinFaqs.map(({ questionKey, answerKey }) => ({
     question: en[questionKey as keyof typeof en] ?? questionKey,
     answer: en[answerKey as keyof typeof en] ?? answerKey,
   }))

@@ -6,7 +6,6 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import ExamFaq from '@/components/exam/ExamFaq'
-import { StoryworldVideoPlayer } from '@/components/storyworld/StoryworldVideoPlayer'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { GlassCard } from '@/components/ui/GlassCard'
 import { PressableLink, Reveal, Stagger, StaggerItem } from '@/components/ui/motion'
@@ -181,10 +180,17 @@ export default function SpmExamContent() {
               <div className="flex flex-col items-center gap-4 text-center">
                 <Label3 as="h3">{t('spm.video.title')}</Label3>
                 <P3 className="max-w-2xl">{t('spm.video.subtitle')}</P3>
-                <StoryworldVideoPlayer
-                  youtubeId={spmExplainerVideo.youtubeId}
-                  className="mt-2 w-full"
-                />
+                <div className="mt-2 aspect-[9/16] w-full max-w-sm overflow-hidden rounded-[12px] bg-black shadow-[0px_4px_3px_rgba(0,0,0,0.1)]">
+                  <video
+                    src={spmExplainerVideo.src}
+                    poster={spmExplainerVideo.poster}
+                    aria-label={t('spm.video.title')}
+                    className="h-full w-full"
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                </div>
               </div>
             </Reveal>
 

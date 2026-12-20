@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lango — Collaboration brief (6 education contacts)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-100: #f4eef2;
+      --font-400: #bd83b6;
+      --font-500: #683266;
+      --font-600: #310f32;
+      --bg-100: #fefcff;
+      --bg-400: #fbf5ff;
+      --bg-500: #faf2ff;
+      --brand-400: #e77abb;
+      --brand-500: #c92c97;
+      --line: rgba(199, 126, 185, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page { size: A4 portrait; margin: 0; }
+
+    html, body {
+      background: var(--bg-500);
+      color: var(--font-600);
+      font-family: Inter, "Helvetica Neue", sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 12mm 14mm 14mm;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8mm;
+      padding-bottom: 5mm;
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 6mm;
+    }
+
+    .brand { display: flex; align-items: center; gap: 4mm; }
+    .brand img { width: 18mm; height: 18mm; object-fit: contain; }
+
+    .title-block h1 {
+      font-family: Poppins, sans-serif;
+      font-weight: 800;
+      font-size: 16pt;
+      letter-spacing: -0.03em;
+      color: var(--font-500);
+      line-height: 1.15;
+    }
+
+    .title-block p {
+      font-family: Poppins, sans-serif;
+      font-weight: 600;
+      font-size: 8.5pt;
+      color: var(--brand-500);
+      margin-top: 1.2mm;
+    }
+
+    .meta {
+      text-align: right;
+      font-size: 8pt;
+      color: var(--font-500);
+      line-height: 1.4;
+    }
+
+    h2 {
+      font-family: Poppins, sans-serif;
+      font-weight: 700;
+      font-size: 13pt;
+      color: var(--font-500);
+      letter-spacing: -0.02em;
+      margin-bottom: 3mm;
+    }
+
+    h3 {
+      font-family: Poppins, sans-serif;
+      font-weight: 700;
+      font-size: 10pt;
+      color: var(--font-500);
+      margin-bottom: 2mm;
+    }
+
+    p, li { font-size: 9.2pt; line-height: 1.45; color: var(--font-600); }
+    .lede { font-size: 9.5pt; line-height: 1.5; margin-bottom: 5mm; color: var(--font-500); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+      margin-bottom: 5mm;
+    }
+
+    .stat {
+      background: var(--bg-100);
+      border: 1.5px solid var(--line);
+      border-radius: 3mm;
+      padding: 3mm 3.5mm;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: Poppins, sans-serif;
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--brand-500);
+    }
+
+    .stat span { font-size: 7.5pt; color: var(--font-500); }
+
+    .callout {
+      background: var(--bg-100);
+      border-left: 3px solid var(--brand-500);
+      padding: 3.5mm 4.5mm;
+      margin-bottom: 5mm;
+      border-radius: 0 2.5mm 2.5mm 0;
+    }
+
+    .callout.warning { border-left-color: #b45309; }
+    .callout strong { color: var(--font-500); font-family: Poppins, sans-serif; font-size: 8.5pt; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      line-height: 1.35;
+    }
+
+    th {
+      text-align: left;
+      font-family: Poppins, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--font-500);
+      padding: 2mm 2.2mm;
+      border-bottom: 1.5px solid var(--line);
+      background: var(--bg-100);
+    }
+
+    td {
+      padding: 2.4mm 2.2mm;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .pill {
+      display: inline-block;
+      font-family: Poppins, sans-serif;
+      font-weight: 600;
+      font-size: 7pt;
+      padding: 0.8mm 2.4mm;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--font-500);
+      background: var(--bg-100);
+      white-space: nowrap;
+    }
+
+    .pill.high { background: #f3e8f4; border-color: var(--brand-400); color: var(--brand-500); }
+    .pill.mid { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+    .pill.low { background: #f4f4f5; border-color: #d4d4d8; color: #52525b; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 5mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--bg-100);
+      border: 1.5px solid var(--line);
+      border-radius: 4mm;
+      padding: 4.5mm 5mm;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .card ul { padding-left: 4.2mm; }
+    .card li { margin-bottom: 1.8mm; }
+    .muted { color: var(--font-500); font-size: 8.4pt; }
+
+    .person-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm 3mm;
+      margin-bottom: 4.5mm;
+      align-items: center;
+    }
+
+    .url { font-size: 7.5pt; color: var(--brand-500); word-break: break-all; }
+
+    footer {
+      margin-top: auto;
+      padding-top: 4mm;
+      font-size: 7pt;
+      color: var(--font-400);
+      display: flex;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .next {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4mm;
+      margin-bottom: 5mm;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>Collaboration brief</h1>
+          <p>Six education contacts · backgrounds and Lango fit</p>
+        </div>
+      </div>
+      <div class="meta">
+        Internal · 9 September 2026<br />
+        Public LinkedIn and school sites
+      </div>
+    </header>
+    <p class="lede">Mapped against Lango School / Class / Home, exam speaking (SPM, IGCSE, IELTS), and markets Lango is already in: Malaysia, Thailand, UAE, Hong Kong.</p>
+    <div class="stats">
+      <div class="stat"><strong>2</strong><span>School buyers (Heads of School)</span></div>
+      <div class="stat"><strong>3</strong><span>Classroom / EAL / exam experts</span></div>
+      <div class="stat"><strong>1</strong><span>Spanish / early years (weak English B2B)</span></div>
+      <div class="stat"><strong>MY · TH · AE</strong><span>Priority geographies</span></div>
+    </div>
+    <div class="callout">
+      <p><strong>Who to spend time on first.</strong> Highest leverage: T Narish Tamilarasan (Tenby Penang / ISP) and, if the relationship opens, Michelle Jane (Sayfol KL). Best practitioner partners: Divya Ajit (Cambridge speaking examiner, Penang) and Ana Rojas (UAE EAL). Babatunde is useful if he is actually at HeadStart Phuket. Arti Shah is a weaker English-product fit unless Lango wants early-years or Spanish later.</p>
+    </div>
+    <h2>Snapshot</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Person</th>
+          <th>Now</th>
+          <th>Market</th>
+          <th>Fit</th>
+          <th>Best Lango angle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>T Narish Tamilarasan</td>
+          <td>Head of School, Tenby Penang</td>
+          <td>Malaysia</td>
+          <td>Highest</td>
+          <td>School pilot + ISP / Cambridge EdTech intro</td>
+        </tr>
+        <tr>
+          <td>Michelle Jane (tentative)</td>
+          <td>Head of School, Sayfol KL</td>
+          <td>Malaysia</td>
+          <td>High if converted</td>
+          <td>ESL / Accelerated English + IGCSE speaking</td>
+        </tr>
+        <tr>
+          <td>Divya Ajit</td>
+          <td>Cambridge speaking examiner; PYP / primary English</td>
+          <td>Malaysia (Penang)</td>
+          <td>High (practitioner)</td>
+          <td>Speaking assessment quality + primary literacy</td>
+        </tr>
+        <tr>
+          <td>Ana Ibis Rojas Herrera</td>
+          <td>EAL teacher, Diyar Academy Fujairah</td>
+          <td>UAE</td>
+          <td>Medium–high</td>
+          <td>EAL classroom champion + GCC teacher PD</td>
+        </tr>
+        <tr>
+          <td>Babatunde Ayoola</td>
+          <td>LinkedIn: China ESL; school site: HeadStart Phuket</td>
+          <td>Thailand / China</td>
+          <td>Medium (verify role)</td>
+          <td>Thailand classroom if HeadStart is current</td>
+        </tr>
+        <tr>
+          <td>Arti P. Shah</td>
+          <td>Spanish teacher / Safari Kids / private practice</td>
+          <td>UAE</td>
+          <td>Low for English B2B</td>
+          <td>Early-years pedagogy; Spanish only if roadmap expands</td>
+        </tr>
+      </tbody>
+    </table>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>1 / 8</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>1. Ana Ibis Rojas Herrera</h1>
+          <p>EAL teacher · Diyar Private Academy, Fujairah</p>
+        </div>
+      </div>
+      <div class="meta"><span class="pill mid">Teacher, not buyer</span></div>
+    </header>
+    <div class="person-meta">
+      <span class="pill">UAE</span>
+      <span class="pill">EAL / primary</span>
+      <span class="pill">Spanish–English</span>
+      <span class="url">linkedin.com/in/ana-ibis-rojas-herrera-5862921b0</span>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Background</h3>
+        <ul>
+          <li>EAL teacher at Diyar Private Academy, Fujairah (American curriculum, English-medium) since January 2021. Profile based in Dubai.</li>
+          <li>About 12 years listed professional experience; writes as a primary specialist with 10+ years at that level.</li>
+          <li>Previously English / EAL and homeroom at the International School of Havana (2013–2020), including IB-linked service-learning.</li>
+          <li>B.Ed. in language teaching, Instituto Superior Pedagógico Enrique José Varona (Havana, 1985–1990).</li>
+          <li>Cambridge International Certificate in Teaching and Learning (2015–2017). Earlier Cuban work included educational television / audiovisual materials.</li>
+          <li>Public posts: EAL identity, fluency vs accuracy; has run school PD (“EAL Strategies for Elementary Teachers”).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What she can do with Lango</h3>
+        <ul>
+          <li>Will not sign a school licence. Can champion a classroom trial if Diyar leadership is interested.</li>
+          <li>Strong product advisor: Lango’s AI speaking loop maps to fluency vs accuracy (grading without killing willingness to talk).</li>
+          <li>Practical asks: EAL content review for Arabic L1 primary learners; teacher-PD co-session after UAE outreach; intro to Diyar English / elementary coordinators.</li>
+        </ul>
+        <p class="muted" style="margin-top:3mm">Do not pitch Mandarin or vocational ICAO. Pitch Lango School / Class as extra speaking minutes for EAL, with a teacher dashboard.</p>
+      </div>
+    </div>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>2 / 8</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>2. Babatunde Ayoola (Tunde)</h1>
+          <p>ESL / science / music · China listed; Thailand possible</p>
+        </div>
+      </div>
+      <div class="meta"><span class="pill mid">Verify first</span></div>
+    </header>
+    <div class="person-meta">
+      <span class="pill">Thailand / China</span>
+      <span class="pill">QTS · TESOL · IGCSE / IELTS</span>
+      <span class="url">linkedin.com/in/babatunde-ayoola</span>
+    </div>
+    <div class="callout warning">
+      <p><strong>Confirm current employer before investing BD time.</strong> LinkedIn still lists ESL Teacher, UncleSam Kids School, Chengdu (since Dec 2018) and “based in Thailand.” HeadStart International School Phuket publishes a staff bio for Ayoola Babatunde Azeez as joining that community. Treat Thailand as the live opportunity only after you confirm he is on campus there.</p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Background</h3>
+        <ul>
+          <li>Nigerian educator. QTS (UK); M.Ed. Science Education and B.Sc.(Ed) Chemistry, Lagos State University.</li>
+          <li>TESOL Advanced, TEFL, British Council IGCSE / IELTS-related credentials, PMP, TESOL International leadership cert. Diploma in music (piano, drums, bass, voice).</li>
+          <li>Path: Level Head, New Hall International (Lagos, 2014–2017) → Greensprings (2017–2018) → ESL / science / music at Dayawan Experimental School attached to Beijing Normal University → UncleSam Kids Chengdu.</li>
+          <li>HeadStart bio: 19+ years, ages 4–18, China / Nigeria / Nepal; also principal / primary supervisor in earlier roles.</li>
+          <li>Curricula claimed: English National Curriculum, IPC, Chinese curriculum, IGCSE.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What he can do with Lango</h3>
+        <ul>
+          <li>If HeadStart Phuket is current: British-curriculum international school in Thailand — a classroom proof point next to the Ricoh distributor story. He can speak IGCSE / IELTS language.</li>
+          <li>Secondary: music + “fun” pedagogy matches Lango’s gamified speaking brand. Demo teacher, not a group procurement lead.</li>
+          <li>China bilingual-school intros are lower priority. Skip NGO / Nepal STEAM threads unless you want CSR, not revenue.</li>
+        </ul>
+      </div>
+    </div>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>3 / 8</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>3. T Narish Tamilarasan</h1>
+          <p>Head of School · Tenby Schools Penang (ISP)</p>
+        </div>
+      </div>
+      <div class="meta"><span class="pill high">Priority</span></div>
+    </header>
+    <div class="person-meta">
+      <span class="pill">Malaysia</span>
+      <span class="pill">Cambridge · EdTech</span>
+      <span class="pill">School buyer</span>
+      <span class="url">linkedin.com/in/iamnarish</span>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Background</h3>
+        <ul>
+          <li>Head of School, Tenby Schools Penang (from January 2026). Tenby: British international + Malaysian national streams, ages ~3–17, International Schools Partnership.</li>
+          <li>Previously Vice Principal and Head of Secondary, Sri KDU International School Klang; Director of Digital Learning, Sri KDU group; Head of ICT, Nobel International; ICT teacher at Straits International (Penang) and KDU Smart School; IT lecturer in Brunei.</li>
+          <li>MBA (Sunderland), B.Sc. software engineering (East London), PhD in education technology in progress (UPM).</li>
+          <li>Microsoft Innovative Educator Expert (multi-year), VEX robotics, Microsoft 365 / OneNote / Teams, Cambridge / IGCSE.</li>
+          <li>Positions himself as an EdTech strategist, not only a language person. ~3.4k LinkedIn followers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What he can do with Lango</h3>
+        <ul>
+          <li>Closest to a real school buyer. Can approve or strongly influence a campus pilot. Already buys “future-ready + Cambridge + digital tools.”</li>
+          <li>Malaysia dual hook: SPM English speaking (national stream) and IGCSE speaking (international stream).</li>
+          <li>Asks: 4–8 week Lango School speaking trial; teacher dashboard + parent progress as the ISP reporting story; warm intro into other Tenby / ISP campuses if Penang works.</li>
+        </ul>
+        <p class="muted" style="margin-top:3mm">He is robotics / Microsoft-heavy. Lead with classroom analytics and teacher time saved, not only “fun AI robot.”</p>
+      </div>
+    </div>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>4 / 8</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>4. Arti P. Shah</h1>
+          <p>Spanish teacher / translator · Dubai</p>
+        </div>
+      </div>
+      <div class="meta"><span class="pill low">Weak English B2B</span></div>
+    </header>
+    <div class="person-meta">
+      <span class="pill">UAE</span>
+      <span class="pill">Spanish · early years</span>
+      <span class="url">linkedin.com/in/artipshah</span>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Background</h3>
+        <ul>
+          <li>Dubai-based Spanish teacher, translator, and interpreter. Runs Español con Arti (online kids + adults, from 2020).</li>
+          <li>Taught Spanish at Safari Kids (early years, ~15 months to 6). Tutor bios: DELE B2 (Cervantes, 2023); freelance Spanish in Dubai from ~2017.</li>
+          <li>BA International Finance, Marketing &amp; Management, University of Miami (2003–2007); schooling at American School of Asunción (Paraguay).</li>
+          <li>Languages commonly listed: English, Spanish, Gujarati, Hindi, Portuguese. Business / negotiation skills sit alongside teaching.</li>
+          <li>Do not confuse with other Arti Shahs (GEMS Nashik, UK law, US pediatrics). This handle is the Spanish educator.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What she can do with Lango</h3>
+        <ul>
+          <li>Lango’s live products are English (and Mandarin), school licences, and exam speaking. She sells Spanish conversation to families and KG. Little overlap with Lango School procurement.</li>
+          <li>Only useful if you want: early-years language-play feedback for Lango Home / Pen; Dubai parent-market intros for home product; a future Spanish track (curriculum / voice advisor, not a school channel).</li>
+        </ul>
+        <p class="muted" style="margin-top:3mm">Keep this as a light relationship. Do not spend a school-sales cycle here.</p>
+      </div>
+    </div>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>5 / 8</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>5. Divya Ajit</h1>
+          <p>IB PYP / Cambridge Primary · Cambridge speaking examiner</p>
+        </div>
+      </div>
+      <div class="meta"><span class="pill high">Product + exam</span></div>
+    </header>
+    <div class="person-meta">
+      <span class="pill">Malaysia (Penang)</span>
+      <span class="pill">IGCSE oral</span>
+      <span class="pill">Literacy</span>
+      <span class="url">linkedin.com/in/divyaajit</span>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Background</h3>
+        <ul>
+          <li>Now in Georgetown, Penang. IB PYP + Cambridge Primary English / literacy. ~5+ years international curricula; ~7.5 years total listed experience.</li>
+          <li>BA English Language and Literature, Stella Maris College; PGCE, British University in Dubai (2022–2023); MHRM, University of Madras.</li>
+          <li>Cambridge Speaking Examiner, British Council Malaysia (from April 2026) — IGCSE English speaking assessment / standardisation.</li>
+          <li>Previously IB PYP homeroom, Neev Academy Bangalore (TCRWP, structured literacy, DRA reading gains); Cambridge Primary English at Campus K (Chennai) and Craft World School. Earlier: business analyst, Kelsa Solutions.</li>
+          <li>Certs: Jolly Phonics, IB PYP Cat.1. Languages: English, Hindi, Malayalam, Tamil; some French. CENTA TPO 2020 rank holder, primary English.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What she can do with Lango</h3>
+        <ul>
+          <li>Best “make the product exam-true” partner in this list. Knows primary literacy (phonics → workshop writing) and sits on Cambridge oral standards.</li>
+          <li>Matches Lango Exam + School speaking: pronunciation, interactive talk, confidence — without claiming to replace the examiner.</li>
+          <li>Asks: paid or advisory review of IGCSE-style speaking tasks; Penang school / teacher network; Lango Home for reading + speaking homework. Storyworld / storytelling is a natural hook.</li>
+        </ul>
+        <p class="muted" style="margin-top:3mm">She is not a campus buyer. Treat as advisor + possible classroom user, then ask for introductions to coordinators.</p>
+      </div>
+    </div>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>6 / 8</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>6. Michelle Jane (lilmisskiwi)</h1>
+          <p>Head of School · Sayfol International School, KL · Tentative</p>
+        </div>
+      </div>
+      <div class="meta"><span class="pill mid">Tentative</span></div>
+    </header>
+    <div class="person-meta">
+      <span class="pill">Malaysia</span>
+      <span class="pill">ESL programme</span>
+      <span class="pill">School buyer if converted</span>
+      <span class="url">linkedin.com/in/lilmisskiwi</span>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Background</h3>
+        <ul>
+          <li>Head of School, Sayfol International School, Kuala Lumpur (from July 2025). Same campus: Deputy Principal (2017–2019), Principal (2019–2025).</li>
+          <li>~1,200 students, ages 2.5–18; 100+ teachers; English National Curriculum; IGCSE and A Level; 60+ nationalities.</li>
+          <li>School site highlights Accelerated English and ESL programmes for international learners.</li>
+          <li>NZ-born (Wairoa). PE / outdoor education path: NZ → UK schools → ELC and APIS in Malaysia → short Principal stint setting up City Harbour International (Sitiawan).</li>
+          <li>GFEL “top 100” education leaders; Bett Asia speaker. ~6k LinkedIn followers.</li>
+          <li>B.Recreation Management (Lincoln NZ), GradDip Teaching (PE), PGDip + M.Ed. (Otago), Harvard CSML certificate, EdD in progress (Unicaf).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What she can do with Lango</h3>
+        <ul>
+          <li>If the relationship becomes real: second Malaysia school buyer with a named ESL / Accelerated English need — cleanest product match after Narish.</li>
+          <li>Lango School + Class as extra speaking practice for non-native students; Home for parents; IGCSE oral confidence without replacing English department pedagogy.</li>
+          <li>Pitch through wellbeing and student voice, plus supervised classroom use — not more phone time. Ask for a bounded ESL-cohort pilot, not a whole-school rollout.</li>
+        </ul>
+        <p class="muted" style="margin-top:3mm">Tentative = do not assume she is warm. Lead with a short demo tied to Sayfol’s published ESL programme. Bett Asia / conference reconnection is a natural opener.</p>
+      </div>
+    </div>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>7 / 8</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header>
+      <div class="brand">
+        <img src="../public/Lango_Logo.svg" alt="Lango" />
+        <div class="title-block">
+          <h1>Suggested next moves</h1>
+          <p>Product mapping and outreach order</p>
+        </div>
+      </div>
+      <div class="meta">Internal · 9 September 2026</div>
+    </header>
+    <div class="next">
+      <div class="card">
+        <h3>This month</h3>
+        <p>Narish: Tenby Penang pilot one-pager (SPM + IGCSE speaking, teacher dashboard). Confirm Babatunde’s HeadStart Phuket status. Light EAL-use-case note to Ana if you already met in UAE.</p>
+      </div>
+      <div class="card">
+        <h3>If Michelle opens</h3>
+        <p>ESL-cohort trial at Sayfol (not whole school). Same Malaysia case-study pack as Tenby so you can compare two KL / Penang international schools.</p>
+      </div>
+      <div class="card">
+        <h3>Product, not sales</h3>
+        <p>Invite Divya to review 5–10 oral tasks against Cambridge speaking criteria. Keep Arti on a “future Spanish / KG” list only.</p>
+      </div>
+    </div>
+    <h2>How this maps to Lango products</h2>
+    <table>
+      <thead>
+        <tr><th>Product</th><th>Who it is for in this list</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lango School / Class</td>
+          <td>Narish, Michelle, Ana (champion), Babatunde if HeadStart</td>
+        </tr>
+        <tr>
+          <td>Exam speaking (SPM / IGCSE / IELTS)</td>
+          <td>Narish (SPM + IGCSE), Divya (IGCSE oral), Babatunde (IELTS / IGCSE)</td>
+        </tr>
+        <tr>
+          <td>Lango Home / Pen</td>
+          <td>Divya (literacy + parents), Arti (early years only), Ana (EAL homework)</td>
+        </tr>
+        <tr>
+          <td>Mandarin / vocational</td>
+          <td>None of these six are a natural first partner</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:8mm">Sources are public profiles and school pages only. Titles and dates can be out of date; confirm before using in outreach. This briefing is internal and is not a leave-behind unless you strip the “fit / do not pitch” language.</p>
+    <footer>
+      <span>Lango Innovation Limited · Internal briefing</span>
+      <span>8 / 8</span>
+    </footer>
+  </section>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var page = params.get('page');
+      if (!page) return;
+      var pages = document.querySelectorAll('.page');
+      pages.forEach(function (el, i) {
+        if (String(i + 1) !== page) el.remove();
+      });
+      var remaining = document.querySelector('.page');
+      if (remaining) remaining.style.pageBreakAfter = 'auto';
+    })();
+  </script>
+</body>
+</html>

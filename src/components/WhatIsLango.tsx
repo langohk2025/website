@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/contexts/LanguageContext'
 import EcosystemDiagram from '@/components/EcosystemDiagram'
+import LiveStats from '@/components/LiveStats'
 import { Reveal, Stagger, StaggerItem } from '@/components/ui/motion'
 import { PageContainer, Section } from '@/components/ui/section'
 import { Label1, P3, SectionHeading } from '@/components/ui/typography'
@@ -41,6 +42,7 @@ export default function WhatIsLango() {
                   </StaggerItem>
                 ))}
               </Stagger>
+              <LiveStats />
             </div>
           </Reveal>
 

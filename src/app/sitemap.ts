@@ -20,7 +20,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority:
       path === '/'
         ? 1
-        : path === SPM_EXAM_PATH || path === INTERNATIONAL_SCHOOLS_PATH || path === '/product/'
+        : path === SPM_EXAM_PATH ||
+            path === INTERNATIONAL_SCHOOLS_PATH ||
+            path === '/product/' ||
+            path === '/languages/'
           ? 0.9
           : path === TRUST_PATH
             ? 0.8

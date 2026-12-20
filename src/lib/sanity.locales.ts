@@ -48,6 +48,7 @@ export type NewsArticle = {
   categoryKey: string
   imageSrc: string
   href?: string
+  openInDetail?: boolean
   source: 'sanity' | 'static'
 }
 

@@ -1,0 +1,1958 @@
+{
+  "mode": "demo",
+  "timezone": "Asia/Hong_Kong",
+  "accounts": {
+    "demo-2": {
+      "password": "123456",
+      "username": "demo"
+    },
+    "demo": {
+      "password": "demo",
+      "username": "user01"
+    }
+  },
+  "profiles": {
+    "user01": {
+      "childName": "Chan Ying",
+      "nickname": "陳盈",
+      "age": "",
+      "grade": "1A",
+      "mainLearningLanguage": "",
+      "homeLanguage": "",
+      "personalityType": "",
+      "confidenceLevel": "",
+      "attentionSpan": "",
+      "preferredPraise": "",
+      "favoriteToy": "",
+      "favoriteCharacter": "",
+      "favoriteFood": "",
+      "favoriteDrink": "",
+      "favoriteColor": "",
+      "favoriteAnimal": "",
+      "favoriteHobby": "",
+      "favoriteSport": "",
+      "favoriteMusic": "",
+      "favoritePlace": "",
+      "favoriteGameType": "",
+      "learningLevelSource": "",
+      "vocabularyLevel": "",
+      "grammarFocus": "",
+      "spellingLevel": "",
+      "readingSpeed": "",
+      "commonMistakes": "",
+      "strongAreas": "",
+      "weakAreas": "",
+      "preferredDifficulty": "",
+      "reviewFrequency": "",
+      "motivationTriggers": "",
+      "favoriteReward": "",
+      "frustrationSignal": "",
+      "encouragement": "",
+      "competitionPreference": "",
+      "correctionStyle": "",
+      "preferredRoleplay": "",
+      "fearDislike": "",
+      "schoolGrade": "Form 1, No. 1",
+      "currentUnit": "",
+      "weeklyVocabulary": "",
+      "currentGrammar": "",
+      "homeworkType": "",
+      "dictationWords": "",
+      "upcomingTest": "",
+      "parentPriority": "",
+      "recentlyMentioned": "Singapore",
+      "recentAchievement": "",
+      "recentMistake": "",
+      "recentEmotion": "",
+      "recentPromise": "",
+      "nextFollowUp": "",
+      "_username": "user01"
+    },
+    "demo": {
+      "childName": "Demo Learner",
+      "nickname": "Demo",
+      "grade": "1A",
+      "schoolGrade": "Form 1",
+      "_username": "demo"
+    }
+  },
+  "checkIns": {
+    "user01": {
+      "currentStreak": 2,
+      "totalCheckIns": 3,
+      "totalStars": 23,
+      "lastCheckInDate": "2026-08-25",
+      "cyclePosition": 3,
+      "rewardFlowDate": "",
+      "claimedMilestones": [],
+      "collection": [],
+      "unlockedLocations": []
+    },
+    "demo": {
+      "currentStreak": 1,
+      "totalCheckIns": 1,
+      "totalStars": 5,
+      "lastCheckInDate": "2026-08-25",
+      "cyclePosition": 1,
+      "rewardFlowDate": "",
+      "claimedMilestones": [],
+      "collection": [],
+      "unlockedLocations": []
+    }
+  },
+  "vocabulary": {
+    "user01": [
+      {
+        "id": 1,
+        "username": "user01",
+        "code": "SG001",
+        "pairId": null,
+        "word": "Singapore",
+        "content": "Singapore",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787625000000,
+        "metadata": {
+          "code": "SG001",
+          "content": "Singapore"
+        }
+      },
+      {
+        "id": 2,
+        "username": "user01",
+        "code": "BW001",
+        "pairId": null,
+        "word": "beautiful",
+        "content": "beautiful",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787625000000,
+        "metadata": {
+          "code": "BW001",
+          "content": "beautiful"
+        }
+      },
+      {
+        "id": 3,
+        "username": "user01",
+        "code": "EV001",
+        "pairId": null,
+        "word": "environment",
+        "content": "environment",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787538600000,
+        "metadata": {
+          "code": "EV001",
+          "content": "environment"
+        }
+      },
+      {
+        "id": 4,
+        "username": "user01",
+        "code": "PR001",
+        "pairId": null,
+        "word": "practice",
+        "content": "practice",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787538600000,
+        "metadata": {
+          "code": "PR001",
+          "content": "practice"
+        }
+      },
+      {
+        "id": 5,
+        "username": "user01",
+        "code": "VC001",
+        "pairId": null,
+        "word": "vocabulary",
+        "content": "vocabulary",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787452200000,
+        "metadata": {
+          "code": "VC001",
+          "content": "vocabulary"
+        }
+      },
+      {
+        "id": 6,
+        "username": "user01",
+        "code": "CF001",
+        "pairId": null,
+        "word": "confident",
+        "content": "confident",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787365800000,
+        "metadata": {
+          "code": "CF001",
+          "content": "confident"
+        }
+      },
+      {
+        "id": 7,
+        "username": "user01",
+        "code": null,
+        "pairId": null,
+        "word": "breakfast",
+        "content": "breakfast",
+        "audioUrl": null,
+        "source": "game",
+        "learnedAt": 1787279400000,
+        "metadata": null
+      },
+      {
+        "id": 8,
+        "username": "user01",
+        "code": "TG001",
+        "pairId": null,
+        "word": "together",
+        "content": "together",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787193000000,
+        "metadata": {
+          "code": "TG001",
+          "content": "together"
+        }
+      },
+      {
+        "id": 9,
+        "username": "user01",
+        "code": "FM001",
+        "pairId": null,
+        "word": "family",
+        "content": "family",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787106600000,
+        "metadata": {
+          "code": "FM001",
+          "content": "family"
+        }
+      },
+      {
+        "id": 10,
+        "username": "user01",
+        "code": "SC001",
+        "pairId": null,
+        "word": "school",
+        "content": "school",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1786933800000,
+        "metadata": {
+          "code": "SC001",
+          "content": "school"
+        }
+      },
+      {
+        "id": 11,
+        "username": "user01",
+        "code": "HW001",
+        "pairId": null,
+        "word": "homework",
+        "content": "homework",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1786761000000,
+        "metadata": {
+          "code": "HW001",
+          "content": "homework"
+        }
+      },
+      {
+        "id": 12,
+        "username": "user01",
+        "code": null,
+        "pairId": null,
+        "word": "weather",
+        "content": "weather",
+        "audioUrl": null,
+        "source": "game",
+        "learnedAt": 1786588200000,
+        "metadata": null
+      },
+      {
+        "id": 13,
+        "username": "user01",
+        "code": "LB001",
+        "pairId": null,
+        "word": "library",
+        "content": "library",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1786415400000,
+        "metadata": {
+          "code": "LB001",
+          "content": "library"
+        }
+      },
+      {
+        "id": 14,
+        "username": "user01",
+        "code": "FR001",
+        "pairId": null,
+        "word": "friend",
+        "content": "friend",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1786242600000,
+        "metadata": {
+          "code": "FR001",
+          "content": "friend"
+        }
+      },
+      {
+        "id": 15,
+        "username": "user01",
+        "code": "HP001",
+        "pairId": null,
+        "word": "happy",
+        "content": "happy",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1786069800000,
+        "metadata": {
+          "code": "HP001",
+          "content": "happy"
+        }
+      },
+      {
+        "id": 16,
+        "username": "user01",
+        "code": "TC001",
+        "pairId": null,
+        "word": "teacher",
+        "content": "teacher",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1785897000000,
+        "metadata": {
+          "code": "TC001",
+          "content": "teacher"
+        }
+      },
+      {
+        "id": 17,
+        "username": "user01",
+        "code": null,
+        "pairId": null,
+        "word": "animal",
+        "content": "animal",
+        "audioUrl": null,
+        "source": "game",
+        "learnedAt": 1785724200000,
+        "metadata": null
+      },
+      {
+        "id": 18,
+        "username": "user01",
+        "code": "GD001",
+        "pairId": null,
+        "word": "garden",
+        "content": "garden",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1785465000000,
+        "metadata": {
+          "code": "GD001",
+          "content": "garden"
+        }
+      },
+      {
+        "id": 19,
+        "username": "user01",
+        "code": "LS001",
+        "pairId": null,
+        "word": "listen",
+        "content": "listen",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1785205800000,
+        "metadata": {
+          "code": "LS001",
+          "content": "listen"
+        }
+      },
+      {
+        "id": 20,
+        "username": "user01",
+        "code": "WR001",
+        "pairId": null,
+        "word": "write",
+        "content": "write",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1785033000000,
+        "metadata": {
+          "code": "WR001",
+          "content": "write"
+        }
+      }
+    ],
+    "demo": [
+      {
+        "id": 1,
+        "username": "demo",
+        "code": "HL001",
+        "pairId": null,
+        "word": "hello",
+        "content": "hello",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787625000000,
+        "metadata": {
+          "code": "HL001",
+          "content": "hello"
+        }
+      },
+      {
+        "id": 2,
+        "username": "demo",
+        "code": "FR001",
+        "pairId": null,
+        "word": "friend",
+        "content": "friend",
+        "audioUrl": null,
+        "source": "smartpen",
+        "learnedAt": 1787538600000,
+        "metadata": {
+          "code": "FR001",
+          "content": "friend"
+        }
+      },
+      {
+        "id": 3,
+        "username": "demo",
+        "code": null,
+        "pairId": null,
+        "word": "school",
+        "content": "school",
+        "audioUrl": null,
+        "source": "game",
+        "learnedAt": 1787452200000,
+        "metadata": null
+      }
+    ]
+  },
+  "vocabSuggestions": {
+    "user01": {
+      "ok": true,
+      "generated": true,
+      "words": [
+        {
+          "id": 1,
+          "username": "user01",
+          "word": "Singapore",
+          "content": "Singapore",
+          "source": "smartpen",
+          "learnedAt": 1787625000000
+        },
+        {
+          "id": 2,
+          "username": "user01",
+          "word": "beautiful",
+          "content": "beautiful",
+          "source": "smartpen",
+          "learnedAt": 1787625000000
+        },
+        {
+          "id": 3,
+          "username": "user01",
+          "word": "environment",
+          "content": "environment",
+          "source": "smartpen",
+          "learnedAt": 1787538600000
+        },
+        {
+          "id": 4,
+          "username": "user01",
+          "word": "practice",
+          "content": "practice",
+          "source": "smartpen",
+          "learnedAt": 1787538600000
+        },
+        {
+          "id": 5,
+          "username": "user01",
+          "word": "vocabulary",
+          "content": "vocabulary",
+          "source": "smartpen",
+          "learnedAt": 1787452200000
+        },
+        {
+          "id": 6,
+          "username": "user01",
+          "word": "confident",
+          "content": "confident",
+          "source": "smartpen",
+          "learnedAt": 1787365800000
+        },
+        {
+          "id": 7,
+          "username": "user01",
+          "word": "breakfast",
+          "content": "breakfast",
+          "source": "game",
+          "learnedAt": 1787279400000
+        },
+        {
+          "id": 8,
+          "username": "user01",
+          "word": "together",
+          "content": "together",
+          "source": "smartpen",
+          "learnedAt": 1787193000000
+        },
+        {
+          "id": 9,
+          "username": "user01",
+          "word": "family",
+          "content": "family",
+          "source": "smartpen",
+          "learnedAt": 1787106600000
+        },
+        {
+          "id": 10,
+          "username": "user01",
+          "word": "school",
+          "content": "school",
+          "source": "smartpen",
+          "learnedAt": 1786933800000
+        },
+        {
+          "id": 11,
+          "username": "user01",
+          "word": "homework",
+          "content": "homework",
+          "source": "smartpen",
+          "learnedAt": 1786761000000
+        },
+        {
+          "id": 12,
+          "username": "user01",
+          "word": "weather",
+          "content": "weather",
+          "source": "game",
+          "learnedAt": 1786588200000
+        },
+        {
+          "id": 13,
+          "username": "user01",
+          "word": "library",
+          "content": "library",
+          "source": "smartpen",
+          "learnedAt": 1786415400000
+        },
+        {
+          "id": 14,
+          "username": "user01",
+          "word": "friend",
+          "content": "friend",
+          "source": "smartpen",
+          "learnedAt": 1786242600000
+        },
+        {
+          "id": 15,
+          "username": "user01",
+          "word": "happy",
+          "content": "happy",
+          "source": "smartpen",
+          "learnedAt": 1786069800000
+        },
+        {
+          "id": 16,
+          "username": "user01",
+          "word": "teacher",
+          "content": "teacher",
+          "source": "smartpen",
+          "learnedAt": 1785897000000
+        },
+        {
+          "id": 17,
+          "username": "user01",
+          "word": "animal",
+          "content": "animal",
+          "source": "game",
+          "learnedAt": 1785724200000
+        },
+        {
+          "id": 18,
+          "username": "user01",
+          "word": "garden",
+          "content": "garden",
+          "source": "smartpen",
+          "learnedAt": 1785465000000
+        },
+        {
+          "id": 19,
+          "username": "user01",
+          "word": "listen",
+          "content": "listen",
+          "source": "smartpen",
+          "learnedAt": 1785205800000
+        },
+        {
+          "id": 20,
+          "username": "user01",
+          "word": "write",
+          "content": "write",
+          "source": "smartpen",
+          "learnedAt": 1785033000000
+        }
+      ],
+      "suggestions": {
+        "summary": "Chan Ying recently wrote 20 words with the smartpen, including Singapore, beautiful, environment. Try these conversation starters at home.",
+        "generalTips": [
+          "Ask one word at a time — short chats work better than long drills.",
+          "Praise effort, not perfection — confidence matters more than perfect spelling."
+        ],
+        "wordSuggestions": [
+          {
+            "word": "Singapore",
+            "questions": [
+              "Can you use \"Singapore\" in a sentence about your day?",
+              "What does \"Singapore\" mean? Can you explain it to me?",
+              "When did you learn \"Singapore\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"Singapore\" once on paper, then say it out loud together."
+          },
+          {
+            "word": "beautiful",
+            "questions": [
+              "Can you use \"beautiful\" in a sentence about your day?",
+              "What does \"beautiful\" mean? Can you explain it to me?",
+              "When did you learn \"beautiful\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"beautiful\" once on paper, then say it out loud together."
+          },
+          {
+            "word": "environment",
+            "questions": [
+              "Can you use \"environment\" in a sentence about your day?",
+              "What does \"environment\" mean? Can you explain it to me?",
+              "When did you learn \"environment\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"environment\" once on paper, then say it out loud together."
+          },
+          {
+            "word": "practice",
+            "questions": [
+              "Can you use \"practice\" in a sentence about your day?",
+              "What does \"practice\" mean? Can you explain it to me?",
+              "When did you learn \"practice\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"practice\" once on paper, then say it out loud together."
+          },
+          {
+            "word": "vocabulary",
+            "questions": [
+              "Can you use \"vocabulary\" in a sentence about your day?",
+              "What does \"vocabulary\" mean? Can you explain it to me?",
+              "When did you learn \"vocabulary\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"vocabulary\" once on paper, then say it out loud together."
+          },
+          {
+            "word": "confident",
+            "questions": [
+              "Can you use \"confident\" in a sentence about your day?",
+              "What does \"confident\" mean? Can you explain it to me?",
+              "When did you learn \"confident\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"confident\" once on paper, then say it out loud together."
+          }
+        ]
+      }
+    },
+    "demo": {
+      "ok": true,
+      "generated": true,
+      "words": [
+        {
+          "id": 1,
+          "username": "demo",
+          "word": "hello",
+          "content": "hello",
+          "source": "smartpen",
+          "learnedAt": 1787625000000
+        },
+        {
+          "id": 2,
+          "username": "demo",
+          "word": "friend",
+          "content": "friend",
+          "source": "smartpen",
+          "learnedAt": 1787538600000
+        },
+        {
+          "id": 3,
+          "username": "demo",
+          "word": "school",
+          "content": "school",
+          "source": "game",
+          "learnedAt": 1787452200000
+        }
+      ],
+      "suggestions": {
+        "summary": "Demo Learner recently wrote 3 words with the smartpen, including hello, friend, school. Try these conversation starters at home.",
+        "generalTips": [
+          "Ask one word at a time — short chats work better than long drills.",
+          "Praise effort, not perfection — confidence matters more than perfect spelling."
+        ],
+        "wordSuggestions": [
+          {
+            "word": "hello",
+            "questions": [
+              "Can you use \"hello\" in a sentence about your day?",
+              "What does \"hello\" mean? Can you explain it to me?",
+              "When did you learn \"hello\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"hello\" once on paper, then say it out loud together."
+          },
+          {
+            "word": "friend",
+            "questions": [
+              "Can you use \"friend\" in a sentence about your day?",
+              "What does \"friend\" mean? Can you explain it to me?",
+              "When did you learn \"friend\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"friend\" once on paper, then say it out loud together."
+          },
+          {
+            "word": "school",
+            "questions": [
+              "Can you use \"school\" in a sentence about your day?",
+              "What does \"school\" mean? Can you explain it to me?",
+              "When did you learn \"school\" — was it at school or with Uncle Tommy?"
+            ],
+            "activityTip": "Write \"school\" once on paper, then say it out loud together."
+          }
+        ]
+      }
+    }
+  },
+  "smartpenSync": {
+    "user01": {
+      "status": "synced",
+      "deviceName": "Lango SmartPen",
+      "batteryLevel": 78,
+      "wordsSyncedToday": 2,
+      "lastWord": "Singapore",
+      "lastWordAt": 1787625000000,
+      "lastSyncAt": 1787625000000
+    },
+    "demo": {
+      "status": "stale",
+      "deviceName": "Lango SmartPen",
+      "batteryLevel": 54,
+      "wordsSyncedToday": 1,
+      "lastWord": "hello",
+      "lastWordAt": 1787625000000,
+      "lastSyncAt": 1787538600000
+    }
+  },
+  "gamePlays": {
+    "user01": [
+      {
+        "date": "2026-08-25",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 2,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 2,
+                "bestScore": 90,
+                "totalScore": 140,
+                "scores": [
+                  65,
+                  73
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-24",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-22",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 3,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 3,
+                "bestScore": 95,
+                "totalScore": 210,
+                "scores": [
+                  65,
+                  73,
+                  81
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-21",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-20",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 2,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 2,
+                "bestScore": 90,
+                "totalScore": 140,
+                "scores": [
+                  65,
+                  73
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-19",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-17",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 2,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 2,
+                "bestScore": 90,
+                "totalScore": 140,
+                "scores": [
+                  65,
+                  73
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-16",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-15",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 3,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 3,
+                "bestScore": 95,
+                "totalScore": 210,
+                "scores": [
+                  65,
+                  73,
+                  81
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-13",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-12",
+        "users": [
+          {
+            "username": "user01",
+            "totalPlays": 2,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 2,
+                "bestScore": 90,
+                "totalScore": 140,
+                "scores": [
+                  65,
+                  73
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "demo": [
+      {
+        "date": "2026-08-25",
+        "users": [
+          {
+            "username": "demo",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-22",
+        "users": [
+          {
+            "username": "demo",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-19",
+        "users": [
+          {
+            "username": "demo",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-08-15",
+        "users": [
+          {
+            "username": "demo",
+            "totalPlays": 1,
+            "games": [
+              {
+                "gameId": "word-whack",
+                "gameLabel": "Word Whack",
+                "plays": 1,
+                "bestScore": 85,
+                "totalScore": 70,
+                "scores": [
+                  65
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "digestPrefs": {
+    "user01": {
+      "enabled": false,
+      "email": "",
+      "locale": "en",
+      "updatedAt": 0,
+      "lastSentAt": 0,
+      "lastWeekStart": "",
+      "lastDigest": null
+    },
+    "demo": {
+      "enabled": false,
+      "email": "",
+      "locale": "en",
+      "updatedAt": 0,
+      "lastSentAt": 0,
+      "lastWeekStart": "",
+      "lastDigest": null
+    }
+  },
+  "vocabularyProgress": {
+    "user01": {
+      "learning": [
+        {
+          "word": "hello",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "goodbye",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471773000
+        },
+        {
+          "word": "please",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471770000
+        },
+        {
+          "word": "thank",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "water",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471774000
+        },
+        {
+          "word": "food",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "house",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "family",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "friend",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "book",
+          "diff": 3,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "school",
+          "diff": 3,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471773000
+        },
+        {
+          "word": "work",
+          "diff": 3,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471772000
+        },
+        {
+          "word": "day",
+          "diff": 3,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471775000
+        },
+        {
+          "word": "morning",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "night",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "happy",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "read",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "write",
+          "diff": 3,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "cat",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "dog",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        }
+      ],
+      "learnt": []
+    },
+    "demo": {
+      "learning": [
+        {
+          "word": "hello",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "goodbye",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471773000
+        },
+        {
+          "word": "please",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471770000
+        },
+        {
+          "word": "thank",
+          "diff": 1,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "water",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": 1787471774000
+        },
+        {
+          "word": "food",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "house",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        },
+        {
+          "word": "family",
+          "diff": 2,
+          "fillIn": {
+            "passed": null,
+            "failed": null
+          },
+          "typeIn": {
+            "passed": null,
+            "failed": null
+          },
+          "question": {
+            "passed": null,
+            "failed": null
+          },
+          "listening": {
+            "passed": null,
+            "failed": null
+          },
+          "image": {
+            "passed": null,
+            "failed": null
+          },
+          "vocabShown": null
+        }
+      ],
+      "learnt": []
+    }
+  },
+  "onlineHistory": {
+    "user01": {
+      "timezone": "Asia/Hong_Kong",
+      "today": "2026-08-25",
+      "days": [
+        {
+          "date": "2026-08-19",
+          "sessions": [
+            {
+              "at": 1787132700000,
+              "time": "17:45",
+              "type": "game"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-20",
+          "sessions": []
+        },
+        {
+          "date": "2026-08-21",
+          "sessions": [
+            {
+              "at": 1787300100000,
+              "time": "16:15",
+              "type": "smartpen"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "sessions": [
+            {
+              "at": 1787392800000,
+              "time": "18:00",
+              "type": "game"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-23",
+          "sessions": [
+            {
+              "at": 1787477400000,
+              "time": "17:30",
+              "type": "smartpen"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-24",
+          "sessions": [
+            {
+              "at": 1787569500000,
+              "time": "19:05",
+              "type": "conversation"
+            },
+            {
+              "at": 1787560800000,
+              "time": "16:40",
+              "type": "game"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-25",
+          "sessions": [
+            {
+              "at": 1787653500000,
+              "time": "18:25",
+              "type": "game"
+            },
+            {
+              "at": 1787649000000,
+              "time": "17:10",
+              "type": "smartpen"
+            }
+          ]
+        }
+      ],
+      "lastActiveAt": 1787653500000,
+      "lastActiveType": "game"
+    },
+    "demo": {
+      "timezone": "Asia/Hong_Kong",
+      "today": "2026-08-25",
+      "days": [
+        {
+          "date": "2026-08-19",
+          "sessions": []
+        },
+        {
+          "date": "2026-08-20",
+          "sessions": [
+            {
+              "at": 1787215800000,
+              "time": "16:50",
+              "type": "smartpen"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-21",
+          "sessions": []
+        },
+        {
+          "date": "2026-08-22",
+          "sessions": []
+        },
+        {
+          "date": "2026-08-23",
+          "sessions": [
+            {
+              "at": 1787479800000,
+              "time": "18:10",
+              "type": "game"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-24",
+          "sessions": []
+        },
+        {
+          "date": "2026-08-25",
+          "sessions": [
+            {
+              "at": 1787649600000,
+              "time": "17:20",
+              "type": "smartpen"
+            }
+          ]
+        }
+      ],
+      "lastActiveAt": 1787649600000,
+      "lastActiveType": "smartpen"
+    }
+  }
+}
