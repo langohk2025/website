@@ -5,7 +5,7 @@ import type { NewsArticle } from '@/lib/sanity.locales'
 import { formatNewsDate, getLocalizedValue } from '@/lib/sanity.locales'
 import { PageContainer, Section } from '@/components/ui/section'
 import { H2 } from '@/components/ui/typography'
-import { Reveal, Stagger, StaggerItem } from '@/components/ui/motion'
+import { Reveal } from '@/components/ui/motion'
 import { NewsCard } from '@/components/news/NewsCard'
 
 type NewsPageContentProps = {
@@ -25,9 +25,9 @@ export function NewsPageContent({ articles }: NewsPageContentProps) {
             </H2>
           </Reveal>
 
-          <Stagger className="flex flex-wrap justify-center gap-x-[15px] gap-y-[33px]">
+          <div className="flex flex-wrap justify-center gap-x-[15px] gap-y-[33px]">
             {articles.map((item) => (
-              <StaggerItem key={item.slug} className="w-full sm:w-[calc(50%-8px)] lg:w-[390px]">
+              <Reveal key={item.slug} className="w-full sm:w-[calc(50%-8px)] lg:w-[390px]">
                 <NewsCard
                   slug={item.slug}
                   title={getLocalizedValue(item.title, currentLanguage)}
@@ -39,9 +39,9 @@ export function NewsPageContent({ articles }: NewsPageContentProps) {
                   href={item.href}
                   openInDetail
                 />
-              </StaggerItem>
+              </Reveal>
             ))}
-          </Stagger>
+          </div>
         </div>
       </PageContainer>
     </Section>
