@@ -74,7 +74,7 @@ function mapSanityNews(doc: SanityNewsDocument): NewsArticle {
     slug: doc.slug.current,
     title: textOverride?.title ?? sanityLocalizedToApp(doc.title),
     excerpt: textOverride?.excerpt ?? sanityLocalizedToApp(doc.excerpt),
-    body: sanityLocalizedToApp(doc.body),
+    body: sanityLocalizedToApp(doc.body as never) as NewsArticle['body'],
     date: doc.publishedAt,
     author: doc.author ?? 'Lango Team',
     categoryKey: doc.category ? `news.category.${doc.category}` : 'news.category.event',

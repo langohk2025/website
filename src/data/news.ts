@@ -15,7 +15,7 @@ export type NewsItem = {
   openInDetail?: boolean
   /** Keep this item visible when the CMS supplies the rest of the news feed. */
   alwaysInclude?: boolean
-  body?: Partial<Record<LanguageCode, PortableTextBlock[]>>
+  body?: Partial<Record<LanguageCode, Array<PortableTextBlock | { _type: string; [key: string]: unknown }>>>
 }
 
 export function getNewsById(id: number): NewsItem | undefined {
@@ -599,6 +599,396 @@ export const newsItems: NewsItem[] = [
                               "_type": "span",
                               "_key": "n9-cn-8-c",
                               "text": " 分享了这次报道。",
+                              "marks": []
+                        }
+                  ]
+            }
+      ],
+    },
+  },
+
+  {
+    id: 10,
+    titleKey: 'news.item10.title',
+    excerptKey: 'news.item10.excerpt',
+    date: 'December 15, 2026',
+    author: 'Lango × Aspire House (志居)',
+    categoryKey: 'news.category.education',
+    imageSrc: '/news-10.jpg',
+    href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7538552492419162112/',
+    openInDetail: true,
+    alwaysInclude: true,
+    body: {
+      en: [
+            {
+                  "_type": "video",
+                  "_key": "n10-en-v",
+                  "src": "/aspire-house-cantonese.mp4"
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-en-1",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-1-t",
+                              "text": "AI Cantonese class in a real living room",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-en-2",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-2-t",
+                              "text": "On 15 December 2026, Aspire House — a co-living community in Hong Kong — hosted a fun AI-powered Cantonese class built on Lango. Residents, including newcomers to Hong Kong, scanned a QR code and joined an interactive AI classroom right in their shared living room: no textbook, no pressure, just speaking.",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-en-3",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-3-t",
+                              "text": "Scanning to play: LangoClass in action",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-en-3a",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-3a-t",
+                              "text": "The session showcased what LangoClass does best — a demo-driven AI classroom where every participant practises Cantonese conversation with AI assistance, in a real-life setting instead of a traditional classroom.",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-en-4",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-4-t",
+                              "text": "From co-living to lifelong learning",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-en-5",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-5-t",
+                              "text": "This was LangoClass's first non-school community deployment, proving the same AI classroom works for co-living spaces, companies and event organisers — anywhere people want to learn together.",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-en-6",
+                  "style": "normal",
+                  "markDefs": [
+                        {
+                              "_type": "link",
+                              "_key": "n10-en-md",
+                              "href": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538552492419162112/"
+                        }
+                  ],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-6-a",
+                              "text": "Eric also shared the highlights on ",
+                              "marks": []
+                        },
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-6-b",
+                              "text": "LinkedIn",
+                              "marks": [
+                                    "n10-en-md"
+                              ]
+                        },
+                        {
+                              "_type": "span",
+                              "_key": "n10-en-6-c",
+                              "text": ".",
+                              "marks": []
+                        }
+                  ]
+            }
+      ],
+      'zh-TW': [
+            {
+                  "_type": "video",
+                  "_key": "n10-tw-v",
+                  "src": "/aspire-house-cantonese.mp4"
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-tw-1",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-1-t",
+                              "text": "AI 廣東話課堂搬入真實客廳",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-tw-2",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-2-t",
+                              "text": "2026 年 12 月 15 日，香港 co-living 社群志居 Aspire House 舉辦「AI 廣東話趣味课堂」，以 Lango 平台授課。住客（包括新來港人士）掃描 QR code 即刻喺共享客廳入堂互動——冇教科書、冇壓力，只管開口講。",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-tw-3",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-3-t",
+                              "text": "掃碼即玩：LangoClass 活示範",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-tw-3a",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-3a-t",
+                              "text": "今次課堂正正示範咗 LangoClass 嘅強項——demo-driven AI 課堂：每位參加者喺真實生活場景入面以 AI 輔助練習廣東話會話，唔使坐喺傳統課室。",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-tw-4",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-4-t",
+                              "text": "由 co-living 到終身學習",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-tw-5",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-5-t",
+                              "text": "呢堂係 LangoClass 首個非學校社群落地案例，證明同一套 AI 課堂可以用喺 co-living 空間、企業同活動主辦方——凡係想一齊學嘅地方都用到。",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-tw-6",
+                  "style": "normal",
+                  "markDefs": [
+                        {
+                              "_type": "link",
+                              "_key": "n10-tw-md",
+                              "href": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538552492419162112/"
+                        }
+                  ],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-6-a",
+                              "text": "Eric 亦喺 ",
+                              "marks": []
+                        },
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-6-b",
+                              "text": "LinkedIn",
+                              "marks": [
+                                    "n10-tw-md"
+                              ]
+                        },
+                        {
+                              "_type": "span",
+                              "_key": "n10-tw-6-c",
+                              "text": " 分享咗精華片段。",
+                              "marks": []
+                        }
+                  ]
+            }
+      ],
+      'zh-CN': [
+            {
+                  "_type": "video",
+                  "_key": "n10-cn-v",
+                  "src": "/aspire-house-cantonese.mp4"
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-cn-1",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-1-t",
+                              "text": "AI 广东话课堂搬进真实客厅",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-cn-2",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-2-t",
+                              "text": "2026 年 12 月 15 日，香港 co-living 社群志居 Aspire House 举办「AI 广东话趣味课堂」，以 Lango 平台授课。住客（包括新来港人士）扫描 QR code 即刻在共享客厅入堂互动——没有教科书、没有压力，只管开口讲。",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-cn-3",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-3-t",
+                              "text": "扫码即玩：LangoClass 活示范",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-cn-3a",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-3a-t",
+                              "text": "这次课堂正正示范了 LangoClass 的强项——demo-driven AI 课堂：每位参加者在真实生活场景中以 AI 辅助练习广东话会话，不用坐在传统课室。",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-cn-4",
+                  "style": "h2",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-4-t",
+                              "text": "从 co-living 到终身学习",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-cn-5",
+                  "style": "normal",
+                  "markDefs": [],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-5-t",
+                              "text": "这堂是 LangoClass 首个非学校社群落地案例，证明同一套 AI 课堂可以用在 co-living 空间、企业和活动主办方——凡是想一起学的地方都用得上。",
+                              "marks": []
+                        }
+                  ]
+            },
+            {
+                  "_type": "block",
+                  "_key": "n10-cn-6",
+                  "style": "normal",
+                  "markDefs": [
+                        {
+                              "_type": "link",
+                              "_key": "n10-cn-md",
+                              "href": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538552492419162112/"
+                        }
+                  ],
+                  "children": [
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-6-a",
+                              "text": "Eric 也在 ",
+                              "marks": []
+                        },
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-6-b",
+                              "text": "LinkedIn",
+                              "marks": [
+                                    "n10-cn-md"
+                              ]
+                        },
+                        {
+                              "_type": "span",
+                              "_key": "n10-cn-6-c",
+                              "text": " 分享了精华片段。",
                               "marks": []
                         }
                   ]

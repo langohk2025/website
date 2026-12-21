@@ -5,7 +5,7 @@ import type { PortableTextBlock } from '@portabletext/types'
 type NewsTextOverride = {
   title: LocalizedValue
   excerpt: LocalizedValue
-  body?: Partial<Record<LanguageCode, PortableTextBlock[]>>
+  body?: Partial<Record<LanguageCode, Array<PortableTextBlock | { _type: string; [key: string]: unknown }>>>
 }
 
 const allLocales = (
