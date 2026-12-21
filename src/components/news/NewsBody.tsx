@@ -17,6 +17,23 @@ const components: PortableTextComponents = {
           className="mb-6 w-full max-w-md rounded-xl"
         />
       ) : null,
+    youtube: ({ value }) =>
+      value?.videoId ? (
+        <div
+          className="relative mb-6 w-full max-w-xl overflow-hidden rounded-xl"
+          style={{ paddingTop: '56.25%' }}
+        >
+          <iframe
+            src={`https://www.youtube.com/embed/${value.videoId}?rel=0`}
+            title={value.title ?? 'Lango video'}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full"
+          />
+        </div>
+      ) : null,
   },
   marks: {
     link: ({ children, value }) => (

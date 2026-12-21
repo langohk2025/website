@@ -21,6 +21,10 @@ const translationMap: Record<LanguageCode, Record<string, string>> = {
 }
 
 const staticDateIso: Record<number, string> = {
+  11: '2026-04-18T00:00:00.000Z',
+  12: '2023-05-07T00:00:00.000Z',
+  13: '2023-10-29T00:00:00.000Z',
+  14: '2025-01-02T00:00:00.000Z',
   10: '2026-12-15T00:00:00.000Z',
   9: '2026-12-18T00:00:00.000Z',
   8: '2026-09-03T00:00:00.000Z',
