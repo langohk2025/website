@@ -57,7 +57,7 @@ const NEWS_BY_SLUG_QUERY = `*[_type == "news" && slug.current == $slug && publis
 }`
 
 function mapStaticNews(): NewsArticle[] {
-  return getStaticNewsArticles()
+  return sortNewsByDate(getStaticNewsArticles())
 }
 
 function sortNewsByDate(articles: NewsArticle[]): NewsArticle[] {
