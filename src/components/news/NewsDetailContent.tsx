@@ -67,13 +67,23 @@ export function NewsDetailContent({ item }: NewsDetailContentProps) {
             </H2>
           </Reveal>
 
-          <Reveal delay={0.12}>
-            <P3 className="text-[#6a7282]">{excerpt}</P3>
-          </Reveal>
-
           {body && (
             <Reveal delay={0.14}>
-              <NewsBody value={body} />
+              <>
+                <P3 className="mb-6 text-[#6a7282]">{excerpt}</P3>
+                <NewsBody value={body} />
+              </>
+            </Reveal>
+          )}
+
+          {!body && (
+            <Reveal delay={0.14}>
+              <div>
+                <H2 as="h2" className="text-2xl text-[#101828]">
+                  {t('news.about_update')}
+                </H2>
+                <P3 className="mt-3 text-[#6a7282]">{excerpt}</P3>
+              </div>
             </Reveal>
           )}
 
@@ -88,7 +98,7 @@ export function NewsDetailContent({ item }: NewsDetailContentProps) {
                   className="inline-flex gap-1 px-6 py-3 text-base shadow-none"
                 >
                   <span className="font-poppins text-base font-medium text-bg-500">
-                    {t('news.read_more')}
+                    {item.openInDetail ? t('news.read_original_report') : t('news.read_more')}
                   </span>
                 </PressableLink>
               </div>

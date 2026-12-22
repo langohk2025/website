@@ -25,7 +25,7 @@ export type SanityNewsDocument = {
   title: SanityLocalizedRecord<string>
   slug: { current: string }
   excerpt: SanityLocalizedRecord<string>
-  body?: SanityLocalizedRecord<PortableTextBlock[]>
+  body?: SanityLocalizedRecord<Array<PortableTextBlock | { _type: string; [key: string]: unknown }>>
   publishedAt: string
   author?: string
   category?: string
@@ -42,12 +42,13 @@ export type NewsArticle = {
   slug: string
   title: LocalizedValue
   excerpt: LocalizedValue
-  body?: Partial<Record<LanguageCode, PortableTextBlock[]>>
+  body?: Partial<Record<LanguageCode, Array<PortableTextBlock | { _type: string; [key: string]: unknown }>>>
   date: string
   author: string
   categoryKey: string
   imageSrc: string
   href?: string
+  openInDetail?: boolean
   source: 'sanity' | 'static'
 }
 

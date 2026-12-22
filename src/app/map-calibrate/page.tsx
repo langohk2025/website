@@ -9,7 +9,6 @@ const STEPS = [
   { id: 'th', label: 'Thailand' },
   { id: 'my', label: 'Malaysia' },
   { id: 'sg', label: 'Singapore' },
-  { id: 'id', label: 'Indonesia' },
 ] as const
 
 type StepId = (typeof STEPS)[number]['id']
@@ -22,7 +21,6 @@ const LABEL_SIDE: Record<StepId, 'left' | 'right' | 'top'> = {
   th: 'left',
   my: 'left',
   sg: 'right',
-  id: 'right',
 }
 export default function MapCalibratePage() {
   const [step, setStep] = useState(0)

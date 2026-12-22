@@ -13,7 +13,8 @@ import {
 export const LJEC_LESSONS_URL = 'https://learningjourneyeducationcentre.my/our-lessons/'
 
 export const spmExplainerVideo = {
-  youtubeId: 'LZ82IqcrhUs',
+  src: '/exam/spm-explainer.mp4',
+  poster: '/exam/spm-explainer-poster.jpg',
 } as const
 
 export const spmUsps: {

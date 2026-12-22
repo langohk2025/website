@@ -2,26 +2,13 @@
 
 import Image from 'next/image'
 import { useEffect, useId, useRef, useState } from 'react'
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useReducedMotion,
-  type Variants,
-} from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '@/contexts/LanguageContext'
-import {
-  revealReducedVariants,
-  revealScaleVariants,
-  revealVariants,
-  springDrawer,
-  springScroll,
-  springSnappy,
-  viewportDiagram,
-} from '@/lib/motion'
+import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
+import { springDrawer, springSnappy } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
-type RegionId = 'hk' | 'jp' | 'th' | 'my' | 'sg' | 'id'
+type RegionId = 'hk' | 'jp' | 'th' | 'my' | 'sg'
 
 type Region = {
   id: RegionId
@@ -41,29 +28,130 @@ const regions: Region[] = [
   { id: 'th', x: 38.2, y: 53.7, labelSide: 'left' },
   { id: 'my', x: 38.7, y: 70.7, labelSide: 'left' },
   { id: 'sg', x: 40, y: 74.1, labelSide: 'right' },
-  { id: 'id', x: 38.7, y: 79.3, labelSide: 'right' },
 ]
-
-const pinVariants: Variants = {
-  hidden: { opacity: 0, scale: 0 },
-  visible: { opacity: 1, scale: 1 },
-}
 
 export default function AsiaMap() {
   const { t } = useLanguage()
   const reduceMotion = useReducedMotion()
   const rootRef = useRef<HTMLDivElement>(null)
+  const floatRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState<RegionId | null>(null)
   const [hovered, setHovered] = useState<RegionId | null>(null)
+  const [entered, setEntered] = useState(false)
   const labelId = useId()
 
-  const isInView = useInView(rootRef, { once: true, amount: 0.2 })
   const focus = active ?? hovered
 
-  const mapVariants = reduceMotion ? revealReducedVariants : revealScaleVariants
-  const pinMotionVariants = reduceMotion ? revealReducedVariants : pinVariants
-  const captionVariants = reduceMotion ? revealReducedVariants : revealVariants
+  useGSAP(
+    () => {
+      const root = rootRef.current
+      const map = mapRef.current
+      const float = floatRef.current
+      if (!root || !map) return
+
+      const caption = root.querySelector<HTMLElement>('[data-map="caption"]')
+      const mapImage = root.querySelector<HTMLElement>('[data-map="image"]')
+      const hint = root.querySelector<HTMLElement>('[data-map="hint"]')
+      const pins = gsap.utils.toArray<HTMLElement>('[data-map="pin"]', root)
+      const pinLabels = gsap.utils.toArray<HTMLElement>('[data-map="pin-label"]', root)
+
+      const finish = () => setEntered(true)
+
+      if (prefersReducedMotion()) {
+        gsap.set([caption, mapImage, hint, pins, pinLabels].flat().filter(Boolean), {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          scale: 1,
+          clearProps: 'transform,filter',
+        })
+        finish()
+        return
+      }
+
+      gsap.set(caption, { opacity: 0, y: 16 })
+      gsap.set(mapImage, { opacity: 0, scale: 0.94, filter: 'brightness(0.88)' })
+      gsap.set(hint, { opacity: 0, y: 10 })
+      gsap.set(pinLabels, { opacity: 0 })
+
+      const mapRect = map.getBoundingClientRect()
+      const mapCx = mapRect.width / 2
+      const mapCy = mapRect.height / 2
+
+      pins.forEach((pin) => {
+        const xPct = parseFloat(pin.dataset.x ?? '50')
+        const yPct = parseFloat(pin.dataset.y ?? '50')
+        const pinX = (xPct / 100) * mapRect.width
+        const pinY = (yPct / 100) * mapRect.height
+        gsap.set(pin, {
+          opacity: 0,
+          scale: 0,
+          x: (mapCx - pinX) * 0.7,
+          y: (mapCy - pinY) * 0.7,
+        })
+      })
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        scrollTrigger: {
+          trigger: root,
+          start: 'top 70%',
+          once: true,
+        },
+        onComplete: () => {
+          // Free pins/labels from GSAP inline styles so hover/focus CSS works.
+          gsap.set(pins, { clearProps: 'transform' })
+          gsap.set(pinLabels, { clearProps: 'opacity' })
+          finish()
+          if (float) {
+            gsap.to(float, {
+              y: -4,
+              duration: 3.75,
+              ease: 'sine.inOut',
+              yoyo: true,
+              repeat: -1,
+            })
+          }
+        },
+      })
+
+      tl.to(caption, { opacity: 1, y: 0, duration: 0.5 }, 0)
+        .to(
+          mapImage,
+          {
+            opacity: 1,
+            scale: 1,
+            filter: 'brightness(1)',
+            duration: 0.75,
+            ease: 'power2.out',
+          },
+          0.1
+        )
+
+      pins.forEach((pin, i) => {
+        tl.to(
+          pin,
+          {
+            opacity: 1,
+            scale: 1,
+            x: 0,
+            y: 0,
+            duration: 0.55,
+            ease: 'back.out(1.5)',
+          },
+          0.45 + i * 0.09
+        )
+      })
+
+      pinLabels.forEach((label, i) => {
+        tl.to(label, { opacity: 1, duration: 0.35 }, 0.58 + i * 0.09)
+      })
+
+      tl.to(hint, { opacity: 1, y: 0, duration: 0.4 }, 1.0)
+    },
+    { scope: rootRef, dependencies: [] }
+  )
 
   useEffect(() => {
     if (!active) return
@@ -83,51 +171,22 @@ export default function AsiaMap() {
 
   return (
     <div ref={rootRef} className="relative mx-auto w-full max-w-[1100px]">
-      <motion.div
-        animate={
-          isInView && !reduceMotion ? { y: [0, -4, 0] } : undefined
-        }
-        transition={
-          isInView && !reduceMotion
-            ? { duration: 7.5, repeat: Infinity, ease: 'easeInOut' }
-            : undefined
-        }
-        className="relative"
-      >
+      <div ref={floatRef} className="relative will-change-transform">
         <div className="overflow-hidden rounded-[24px] bg-gradient-to-b from-[#f3e7ff] to-[#fff6fb] shadow-[0_28px_64px_-30px_rgba(104,50,102,0.32)] ring-1 ring-[rgba(199,126,185,0.2)] lg:rounded-[36px]">
-          <motion.p
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportDiagram}
-            variants={captionVariants}
-            transition={springScroll}
-            className="px-5 pt-5 text-center font-inter text-base leading-relaxed text-font-500 lg:px-12 lg:pt-8 lg:text-base"
+          <p
+            data-map="caption"
+            className="px-5 pt-5 text-center font-inter text-base leading-relaxed text-font-500 will-change-transform lg:px-12 lg:pt-8 lg:text-base"
           >
             {t('home.asia.caption')}
-          </motion.p>
+          </p>
 
           <div className="mx-auto w-full max-w-[1000px] px-1 pb-2 pt-1 sm:px-4 sm:pb-4">
             {/*
               Pins MUST sit on this wrapper — it sizes to the real <img>,
               so left/top % match image pixels (no fill/object-contain drift).
             */}
-            <motion.div
-              ref={mapRef}
-              className="relative w-full"
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportDiagram}
-              variants={{
-                hidden: {},
-                visible: {
-                  transition: {
-                    staggerChildren: reduceMotion ? 0 : 0.09,
-                    delayChildren: reduceMotion ? 0 : 0.12,
-                  },
-                },
-              }}
-            >
-              <motion.div variants={mapVariants} transition={springScroll}>
+            <div ref={mapRef} className="relative w-full">
+              <div data-map="image" className="will-change-transform">
                 <Image
                   src="/figma/asia-map-base.png"
                   alt={t('home.asia.map_alt')}
@@ -138,19 +197,20 @@ export default function AsiaMap() {
                   priority={false}
                   draggable={false}
                 />
-              </motion.div>
+              </div>
 
               {regions.map((region, index) => {
                 const isOn = focus === region.id
                 const name = t(`home.asia.country.${region.id}.name`)
 
                 return (
-                  <motion.div
+                  <div
                     key={region.id}
-                    className="absolute z-10"
+                    data-map="pin"
+                    data-x={region.x}
+                    data-y={region.y}
+                    className="absolute z-10 will-change-transform"
                     style={{ left: `${region.x}%`, top: `${region.y}%` }}
-                    variants={pinMotionVariants}
-                    transition={springSnappy}
                     onMouseEnter={() => setHovered(region.id)}
                     onMouseLeave={() => setHovered((h) => (h === region.id ? null : h))}
                   >
@@ -174,7 +234,7 @@ export default function AsiaMap() {
                         transition={springSnappy}
                       />
 
-                      {isInView && !reduceMotion && (
+                      {entered && !reduceMotion && (
                         <motion.span
                           aria-hidden
                           className="pointer-events-none absolute size-5 rounded-full border-2 border-brand-500/50 sm:size-6"
@@ -205,6 +265,7 @@ export default function AsiaMap() {
                       />
 
                       <span
+                        data-map="pin-label"
                         className={cn(
                           'pointer-events-none absolute whitespace-nowrap rounded-full px-2.5 py-1',
                           'bg-white/85 font-poppins text-[11px] font-semibold text-font-600 shadow-sm backdrop-blur-sm sm:text-xs',
@@ -264,24 +325,20 @@ export default function AsiaMap() {
                         </div>
                       )}
                     </AnimatePresence>
-                  </motion.div>
+                  </div>
                 )
               })}
-            </motion.div>
+            </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.p
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportDiagram}
-        variants={captionVariants}
-        transition={{ ...springScroll, delay: reduceMotion ? 0 : 0.55 }}
-        className="mt-4 text-center font-inter text-xs text-font-400 sm:text-sm"
+      <p
+        data-map="hint"
+        className="mt-4 text-center font-inter text-xs text-font-400 will-change-transform sm:text-sm"
       >
         {t('home.asia.map_hint')}
-      </motion.p>
+      </p>
     </div>
   )
 }

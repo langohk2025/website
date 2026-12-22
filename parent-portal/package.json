@@ -1,0 +1,17 @@
+{
+  "name": "lango-parent-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-from-langohome.mjs",
+    "build:demo": "node scripts/build-demo-data.mjs",
+    "prepare": "npm run build:demo",
+    "dev": "npm run sync && wrangler pages dev dist --port 8789",
+    "deploy": "npm run sync && wrangler pages deploy dist --project-name=lango-parent",
+    "deploy:preview": "npm run sync && wrangler pages deploy dist --project-name=lango-parent --branch=preview"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260727.0",
+    "wrangler": "^4.114.0"
+  }
+}

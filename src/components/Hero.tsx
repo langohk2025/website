@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { AppDownloadBadges } from '@/components/AppDownloadBadges'
 import { PageContainer, Section } from '@/components/ui/section'
 import { PressableLink, Reveal } from '@/components/ui/motion'
 import { H1Gradient, H1Sub, Label2, Label4, P1 } from '@/components/ui/typography'
@@ -51,6 +52,10 @@ export default function Hero() {
                   </Label4>
                 </PressableLink>
               </div>
+            </Reveal>
+
+            <Reveal delay={0.16}>
+              <AppDownloadBadges className="justify-center lg:justify-start" />
             </Reveal>
           </div>
 

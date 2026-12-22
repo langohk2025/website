@@ -16,6 +16,7 @@ type NewsCardProps = {
   imageSrc: string
   readMoreLabel: string
   href?: string
+  openInDetail?: boolean
   className?: string
 }
 
@@ -32,9 +33,10 @@ export function NewsCard({
   imageSrc,
   readMoreLabel,
   href,
+  openInDetail = false,
   className,
 }: NewsCardProps) {
-  const readMoreHref = href && isExternalHref(href) ? href : `/news/${slug}`
+  const readMoreHref = href && isExternalHref(href) && !openInDetail ? href : `/news/${slug}`
   const readMoreClassName =
     'pressable btn-primary inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-brand-gradient-start to-brand-gradient-end px-3 py-1.5 text-base shadow-none transition-transform duration-100 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]'
   return (
@@ -75,7 +77,7 @@ export function NewsCard({
         <P3 className="mt-3 line-clamp-3 text-[#6a7282]">{excerpt}</P3>
 
         <div className="relative z-10 mt-3">
-          {href && isExternalHref(href) ? (
+          {href && isExternalHref(href) && !openInDetail ? (
             <PressableLink
               href={href}
               variant="primary"

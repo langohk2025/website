@@ -10,6 +10,8 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { PageContainer } from '@/components/ui/section'
 import { PressableButton, PressableLink } from '@/components/ui/motion'
 import { Label2 } from '@/components/ui/typography'
+import { AppNav } from '@/components/AppNav'
+import { LanguagesNav } from '@/components/languages/LanguagesNav'
 import { INTERNATIONAL_SCHOOLS_PATH, SPM_EXAM_PATH } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -38,7 +40,7 @@ export default function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 bg-font-100 pt-4 transition-[box-shadow,background] duration-300 lg:bg-bg-500/80 lg:pt-10',
+        'sticky top-0 z-50 bg-bg-500 pt-4 transition-[box-shadow,background] duration-300 lg:bg-bg-500/80 lg:pt-10',
         scrolled ? 'glass-nav shadow-[0_1px_0_rgba(199,126,185,0.12)]' : ''
       )}
     >
@@ -50,7 +52,17 @@ export default function Header() {
 
           <nav className="hidden justify-self-center 2xl:flex">
             <div className="glass flex items-center rounded-full border-[3px] border-[rgba(199,126,185,0.22)] px-5 py-3 shadow-[0px_4px_24px_rgba(104,50,102,0.08)]">
-              {navLinks.map((link) => (
+              {navLinks.slice(0, 2).map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="btn-ghost shrink-0 whitespace-nowrap px-4 py-2 font-inter text-sm text-font-400"
+                >
+                  {t(link.labelKey)}
+                </Link>
+              ))}
+              <LanguagesNav variant="desktop" />
+              {navLinks.slice(2).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -66,6 +78,7 @@ export default function Header() {
           </nav>
 
           <div className="flex min-w-0 shrink-0 items-center justify-end gap-2 sm:gap-3">
+            <AppNav variant="desktop" />
             <PressableLink
               href="/#contact"
               variant="primary"
@@ -91,13 +104,13 @@ export default function Header() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-              className="overflow-hidden bg-font-100 2xl:hidden"
+              className="overflow-hidden bg-bg-500 2xl:hidden"
             >
               <div className="flex flex-col gap-4 border-t border-font-200/60 py-4">
                 <div className="px-3 py-2 2xl:hidden">
                   <LanguageSelector variant="menu" />
                 </div>
-                {navLinks.map((link) => (
+                {navLinks.slice(0, 2).map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -107,6 +120,18 @@ export default function Header() {
                     {t(link.labelKey)}
                   </Link>
                 ))}
+                <LanguagesNav variant="mobile" onNavigate={() => setIsMenuOpen(false)} />
+                {navLinks.slice(2).map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="pressable rounded-xl px-3 py-2.5 font-inter text-base text-font-500"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {t(link.labelKey)}
+                  </Link>
+                ))}
+                <AppNav variant="mobile" onNavigate={() => setIsMenuOpen(false)} />
                 <PressableLink
                   href="/#contact"
                   variant="primary"

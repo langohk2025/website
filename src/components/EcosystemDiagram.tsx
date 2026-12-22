@@ -2,19 +2,10 @@
 
 import Image from 'next/image'
 import { GraduationCap, Home, School } from 'lucide-react'
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-} from 'framer-motion'
 import { useRef } from 'react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
-import {
-  easeDraw,
-  springScroll,
-  viewportDiagram,
-} from '@/lib/motion'
 import {
   ecosystemLayout,
   pointsToViewBox,
@@ -37,27 +28,19 @@ export type EcosystemLabels = {
   title: string
 }
 
-/** Stagger order for product reveals (Apple-like: center hub, then sides, then floating). */
-const NODE_DELAY: Record<EcosystemNodeId, number> = {
-  dashboard: 0.42,
-  class: 0.5,
-  school: 0.46,
-  mon: 0.54,
-  home: 0.62,
-  parent: 0.7,
-  pub: 0.76,
-  'smart-pen': 0.82,
-}
+/** Node reveal order (hub-adjacent first, then floaters). */
+const NODE_ORDER: EcosystemNodeId[] = [
+  'dashboard',
+  'school',
+  'class',
+  'mon',
+  'home',
+  'parent',
+  'pub',
+  'smart-pen',
+]
 
-function ConnectorLines({
-  layout,
-  active,
-  reduceMotion,
-}: {
-  layout: EcosystemLayout
-  active: boolean
-  reduceMotion: boolean | null
-}) {
+function ConnectorLines({ layout }: { layout: EcosystemLayout }) {
   const paths = layout.connectors
     .map((c) => {
       const pts = resolveConnectorPoints(layout, c)
@@ -82,39 +65,7 @@ function ConnectorLines({
         vectorEffect="non-scaling-stroke"
       >
         {paths.map((d, i) => (
-          <motion.path
-            key={i}
-            d={d}
-            initial={
-              reduceMotion
-                ? { opacity: 0 }
-                : { pathLength: 0, opacity: 0 }
-            }
-            animate={
-              active
-                ? reduceMotion
-                  ? { opacity: 1 }
-                  : { pathLength: 1, opacity: 1 }
-                : reduceMotion
-                  ? { opacity: 0 }
-                  : { pathLength: 0, opacity: 0 }
-            }
-            transition={
-              reduceMotion
-                ? { duration: 0.25, delay: 0 }
-                : {
-                    pathLength: {
-                      duration: 0.85,
-                      delay: 0.88 + i * 0.06,
-                      ease: easeDraw,
-                    },
-                    opacity: {
-                      duration: 0.35,
-                      delay: 0.88 + i * 0.06,
-                    },
-                  }
-            }
-          />
+          <path key={i} data-eco="connector" d={d} />
         ))}
       </g>
     </svg>
@@ -126,29 +77,22 @@ function ZoneHeader({
   label,
   x,
   y,
-  active,
-  delay,
-  reduceMotion,
 }: {
   type: 'school' | 'home'
   label: string
   x: number
   y: number
-  active: boolean
-  delay: number
-  reduceMotion: boolean | null
 }) {
   const isSchool = type === 'school'
   const Icon = isSchool ? School : Home
-  // Outer keeps layout (-translate-y-1/2); motion must not own transform here.
   return (
     <div
       className="absolute z-20 flex -translate-y-1/2 items-center gap-[clamp(6px,0.7vw,12px)]"
       style={{ left: `${x}%`, top: `${y}%` }}
     >
-      <motion.div
-        className="flex items-center gap-[clamp(6px,0.7vw,12px)]"
-        {...enterProps(active, reduceMotion, delay, isSchool ? 'left' : 'right')}
+      <div
+        data-eco={isSchool ? 'zone-header-school' : 'zone-header-home'}
+        className="flex items-center gap-[clamp(6px,0.7vw,12px)] will-change-transform"
       >
         <span
           className={cn(
@@ -166,7 +110,7 @@ function ZoneHeader({
         >
           {label}
         </span>
-      </motion.div>
+      </div>
     </div>
   )
 }
@@ -215,20 +159,15 @@ function HubBlock({
   title,
   selected,
   onPointerDown,
-  active,
-  reduceMotion,
 }: {
   hub: HubLayout
   title: string
   selected?: boolean
   onPointerDown?: (e: React.PointerEvent) => void
-  active: boolean
-  reduceMotion: boolean | null
 }) {
   const titlePos = resolveHubTitlePos(hub)
   return (
     <>
-      {/* Position shell keeps -translate-x-1/2; animate only the inner. */}
       <div
         className={cn(
           'absolute z-30 flex -translate-x-1/2 flex-col items-center px-1',
@@ -245,10 +184,7 @@ function HubBlock({
             : undefined
         }
       >
-        <motion.div
-          className="w-full"
-          {...enterProps(active, reduceMotion, 0.18, 'scale')}
-        >
+        <div data-eco="hub-logo" className="w-full will-change-transform">
           <div className="relative w-full" style={{ height: `${hub.logoH}cqh` }}>
             <Image
               src="/Lango_Logo.svg"
@@ -260,18 +196,18 @@ function HubBlock({
               draggable={false}
             />
           </div>
-        </motion.div>
+        </div>
       </div>
       <div
         className="pointer-events-none absolute z-30 max-w-[380px] -translate-x-1/2"
         style={{ left: `${titlePos.x}%`, top: `${titlePos.y}%` }}
       >
-        <motion.h3
-          className="whitespace-pre-line text-center font-poppins text-[clamp(18px,2.2vw,36px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-[#4A1D6E]"
-          {...enterProps(active, reduceMotion, 0.28, 'up')}
+        <h3
+          data-eco="hub-title"
+          className="whitespace-pre-line text-center font-poppins text-[clamp(18px,2.2vw,36px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-[#4A1D6E] will-change-transform"
         >
           {title.replace(' EcoSystem', '\nEcoSystem')}
-        </motion.h3>
+        </h3>
       </div>
     </>
   )
@@ -281,23 +217,20 @@ function ProductNode({
   node,
   selected,
   onPointerDown,
-  active,
-  reduceMotion,
 }: {
   node: NodeLayout
   selected?: boolean
   onPointerDown?: (e: React.PointerEvent, id: EcosystemNodeId) => void
-  active: boolean
-  reduceMotion: boolean | null
 }) {
   const meta = PRODUCT_META[node.id]
   const labelPos = resolveNodeLabelPos(node)
-  const delay = NODE_DELAY[node.id] ?? 0.5
   return (
     <>
       <div
+        data-eco="node"
+        data-node-id={node.id}
         className={cn(
-          'absolute z-20 flex flex-col items-center',
+          'absolute z-20 flex flex-col items-center will-change-transform',
           onPointerDown && 'cursor-grab touch-none active:cursor-grabbing',
           selected && 'rounded-lg ring-2 ring-brand-400 ring-offset-2 ring-offset-[#F4EFF9]',
         )}
@@ -311,79 +244,79 @@ function ProductNode({
             : undefined
         }
       >
-        <motion.div
-          className="w-full"
-          {...enterProps(active, reduceMotion, delay, 'scale')}
+        <div
+          className="relative flex w-full items-center justify-center"
+          style={{ height: `${node.h}cqh` }}
         >
-          <div
-            className="relative flex w-full items-center justify-center"
-            style={{ height: `${node.h}cqh` }}
-          >
-            <Image
-              src={meta.src}
-              alt={meta.label}
-              width={320}
-              height={320}
-              className="pointer-events-none h-full w-auto max-w-full object-contain drop-shadow-[0_8px_16px_rgba(74,29,110,0.16)]"
-              unoptimized
-              draggable={false}
-            />
-          </div>
-        </motion.div>
+          <Image
+            src={meta.src}
+            alt={meta.label}
+            width={320}
+            height={320}
+            className="pointer-events-none h-full w-auto max-w-full object-contain drop-shadow-[0_8px_16px_rgba(74,29,110,0.16)]"
+            unoptimized
+            draggable={false}
+          />
+        </div>
       </div>
       <div
         className="pointer-events-none absolute z-20 -translate-x-1/2"
         style={{ left: `${labelPos.x}%`, top: `${labelPos.y}%` }}
       >
-        <motion.p
+        <p
+          data-eco="node-label"
+          data-node-id={node.id}
           className={cn(
-            'whitespace-nowrap text-center font-poppins text-[clamp(11px,1.05vw,15px)] font-bold leading-tight',
+            'whitespace-nowrap text-center font-poppins text-[clamp(11px,1.05vw,15px)] font-bold leading-tight will-change-transform',
             meta.branch === 'school' ? 'text-[#5B2A86]' : 'text-[#B61B78]',
           )}
-          {...enterProps(active, reduceMotion, delay + 0.08, 'up')}
         >
           {meta.label}
-        </motion.p>
+        </p>
       </div>
     </>
   )
 }
 
-function enterProps(
-  active: boolean,
-  reduceMotion: boolean | null,
-  delay: number,
-  direction: 'up' | 'left' | 'right' | 'scale' = 'up',
-) {
-  if (reduceMotion) {
-    return {
-      initial: { opacity: 0 },
-      animate: active ? { opacity: 1 } : { opacity: 0 },
-      transition: { duration: 0.25, delay: 0 },
-    }
-  }
+function prepareConnectors(root: HTMLElement) {
+  const connectors = gsap.utils.toArray<SVGPathElement>('[data-eco="connector"]', root)
+  connectors.forEach((path) => {
+    const length = path.getTotalLength()
+    gsap.set(path, {
+      strokeDasharray: length,
+      strokeDashoffset: length,
+      opacity: 0,
+    })
+  })
+  return connectors
+}
 
-  const hidden =
-    direction === 'left'
-      ? { opacity: 0, x: -40 }
-      : direction === 'right'
-        ? { opacity: 0, x: 40 }
-        : direction === 'scale'
-          ? { opacity: 0, y: 18, scale: 0.96 }
-          : { opacity: 0, y: 28 }
-
-  const visible =
-    direction === 'left' || direction === 'right'
-      ? { opacity: 1, x: 0 }
-      : direction === 'scale'
-        ? { opacity: 1, y: 0, scale: 1 }
-        : { opacity: 1, y: 0 }
-
-  return {
-    initial: hidden,
-    animate: active ? visible : hidden,
-    transition: { ...springScroll, delay },
-  }
+function showFinalState(root: HTMLElement) {
+  gsap.set(
+    gsap.utils.toArray<HTMLElement>(
+      [
+        '[data-eco="zone-school"]',
+        '[data-eco="zone-home"]',
+        '[data-eco="zone-header-school"]',
+        '[data-eco="zone-header-home"]',
+        '[data-eco="hub-logo"]',
+        '[data-eco="hub-title"]',
+        '[data-eco="node"]',
+        '[data-eco="node-label"]',
+      ].join(','),
+      root
+    ),
+    { opacity: 1, x: 0, y: 0, scale: 1, clearProps: 'transform' }
+  )
+  const connectors = gsap.utils.toArray<SVGPathElement>('[data-eco="connector"]', root)
+  connectors.forEach((path) => {
+    const length = path.getTotalLength()
+    gsap.set(path, {
+      strokeDasharray: length,
+      strokeDashoffset: 0,
+      opacity: 1,
+    })
+  })
 }
 
 /** Shared desktop canvas used by homepage + `/ecosystem-edit`. */
@@ -406,13 +339,123 @@ export function EcosystemCanvas({
   onSelect?: (id: string | null) => void
   onHubPointerDown?: (e: React.PointerEvent) => void
   onNodePointerDown?: (e: React.PointerEvent, id: EcosystemNodeId) => void
-  /** Apple-style staged reveal when scrolled into view (off for editor). */
+  /** Staged GSAP reveal when scrolled into view (off for editor). */
   animateOnScroll?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduceMotion = useReducedMotion()
-  const inView = useInView(ref, viewportDiagram)
-  const active = !animateOnScroll || interactive ? true : inView
+
+  useGSAP(
+    () => {
+      const root = ref.current
+      if (!root) return
+
+      const playEntrance = animateOnScroll && !interactive
+
+      if (!playEntrance || prefersReducedMotion()) {
+        showFinalState(root)
+        return
+      }
+
+      const zoneSchool = root.querySelector<HTMLElement>('[data-eco="zone-school"]')
+      const zoneHome = root.querySelector<HTMLElement>('[data-eco="zone-home"]')
+      const headerSchool = root.querySelector<HTMLElement>('[data-eco="zone-header-school"]')
+      const headerHome = root.querySelector<HTMLElement>('[data-eco="zone-header-home"]')
+      const hubLogo = root.querySelector<HTMLElement>('[data-eco="hub-logo"]')
+      const hubTitle = root.querySelector<HTMLElement>('[data-eco="hub-title"]')
+      const connectors = prepareConnectors(root)
+
+      const nodes = NODE_ORDER.map((id) =>
+        root.querySelector<HTMLElement>(`[data-eco="node"][data-node-id="${id}"]`)
+      ).filter(Boolean) as HTMLElement[]
+
+      const labelsEls = NODE_ORDER.map((id) =>
+        root.querySelector<HTMLElement>(`[data-eco="node-label"][data-node-id="${id}"]`)
+      ).filter(Boolean) as HTMLElement[]
+
+      gsap.set([zoneSchool, zoneHome].filter(Boolean), { opacity: 0, scale: 0.97 })
+      gsap.set(headerSchool, { opacity: 0, x: -36 })
+      gsap.set(headerHome, { opacity: 0, x: 36 })
+      gsap.set(hubLogo, { opacity: 0, scale: 0.88, y: 16 })
+      gsap.set(hubTitle, { opacity: 0, y: 18 })
+      gsap.set(labelsEls, { opacity: 0, y: 10 })
+
+      // Products fly out from hub center
+      const hubRect = hubLogo?.getBoundingClientRect()
+      const hubCx = hubRect ? hubRect.left + hubRect.width / 2 : 0
+      const hubCy = hubRect ? hubRect.top + hubRect.height / 2 : 0
+
+      nodes.forEach((node) => {
+        const r = node.getBoundingClientRect()
+        const nx = r.left + r.width / 2
+        const ny = r.top + r.height / 2
+        const dx = (hubCx - nx) * 0.42
+        const dy = (hubCy - ny) * 0.42
+        gsap.set(node, { opacity: 0, scale: 0.55, x: dx, y: dy })
+      })
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        scrollTrigger: {
+          trigger: root,
+          start: 'top 72%',
+          once: true,
+        },
+      })
+
+      tl.to(zoneSchool, { opacity: 1, scale: 1, duration: 0.55 }, 0)
+        .to(zoneHome, { opacity: 1, scale: 1, duration: 0.55 }, 0.06)
+        .to(headerSchool, { opacity: 1, x: 0, duration: 0.5 }, 0.18)
+        .to(headerHome, { opacity: 1, x: 0, duration: 0.5 }, 0.22)
+        .to(
+          hubLogo,
+          { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'power2.out' },
+          0.28
+        )
+        .to(hubTitle, { opacity: 1, y: 0, duration: 0.5 }, 0.4)
+
+      nodes.forEach((node, i) => {
+        tl.to(
+          node,
+          {
+            opacity: 1,
+            scale: 1,
+            x: 0,
+            y: 0,
+            duration: 0.55,
+            ease: 'back.out(1.2)',
+          },
+          0.52 + i * 0.055
+        )
+      })
+
+      labelsEls.forEach((label, i) => {
+        tl.to(
+          label,
+          { opacity: 1, y: 0, duration: 0.4 },
+          0.62 + i * 0.055
+        )
+      })
+
+      if (connectors.length) {
+        tl.to(
+          connectors,
+          {
+            strokeDashoffset: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.05,
+            ease: 'power2.out',
+          },
+          0.95
+        )
+      }
+    },
+    {
+      scope: ref,
+      dependencies: [layout, animateOnScroll, interactive, labels.title],
+      revertOnUpdate: true,
+    }
+  )
 
   return (
     <div
@@ -429,63 +472,51 @@ export function EcosystemCanvas({
           : undefined
       }
     >
-      <motion.div
-        className="pointer-events-none absolute z-0 rounded-[3%] border border-[#CDB6E1] bg-[#FBF8FE] shadow-[0_6px_18px_rgba(91,42,134,0.05)]"
+      <div
+        data-eco="zone-school"
+        className="pointer-events-none absolute z-0 rounded-[3%] border border-[#CDB6E1] bg-[#FBF8FE] shadow-[0_6px_18px_rgba(91,42,134,0.05)] will-change-transform"
         style={{
           left: `${layout.zoneBoxes.school.x}%`,
           top: `${layout.zoneBoxes.school.y}%`,
           width: `${layout.zoneBoxes.school.w}%`,
           height: `${layout.zoneBoxes.school.h}%`,
         }}
-        {...enterProps(active, reduceMotion, 0.05, 'left')}
       >
         <ZoneBanner type="school">{labels.schoolTagline}</ZoneBanner>
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="pointer-events-none absolute z-0 rounded-[3%] border border-[#F2B9DA] bg-[#FFF8FC] shadow-[0_6px_18px_rgba(228,25,140,0.05)]"
+      <div
+        data-eco="zone-home"
+        className="pointer-events-none absolute z-0 rounded-[3%] border border-[#F2B9DA] bg-[#FFF8FC] shadow-[0_6px_18px_rgba(228,25,140,0.05)] will-change-transform"
         style={{
           left: `${layout.zoneBoxes.home.x}%`,
           top: `${layout.zoneBoxes.home.y}%`,
           width: `${layout.zoneBoxes.home.w}%`,
           height: `${layout.zoneBoxes.home.h}%`,
         }}
-        {...enterProps(active, reduceMotion, 0.08, 'right')}
       >
         <ZoneBanner type="home">{labels.homeTagline}</ZoneBanner>
-      </motion.div>
+      </div>
 
       <ZoneHeader
         type="school"
         label={labels.schoolLabel}
         x={layout.zoneHeaders.school.x}
         y={layout.zoneHeaders.school.y}
-        active={active}
-        delay={0.22}
-        reduceMotion={reduceMotion}
       />
       <ZoneHeader
         type="home"
         label={labels.homeLabel}
         x={layout.zoneHeaders.home.x}
         y={layout.zoneHeaders.home.y}
-        active={active}
-        delay={0.24}
-        reduceMotion={reduceMotion}
       />
 
-      <ConnectorLines
-        layout={layout}
-        active={active}
-        reduceMotion={reduceMotion}
-      />
+      <ConnectorLines layout={layout} />
 
       <HubBlock
         hub={layout.hub}
         title={labels.title}
         selected={selectedId === 'hub'}
-        active={active}
-        reduceMotion={reduceMotion}
         onPointerDown={
           interactive
             ? (e) => {
@@ -502,8 +533,6 @@ export function EcosystemCanvas({
           key={node.id}
           node={node}
           selected={selectedId === node.id}
-          active={active}
-          reduceMotion={reduceMotion}
           onPointerDown={
             interactive
               ? (e, id) => {
@@ -529,13 +558,9 @@ export default function EcosystemDiagram() {
     homeTagline: t('home.about.ecosystem.home_tagline'),
   }
 
-  // Labels have minimum font sizes, so below ~640px they overlap and spill off
-  // the canvas. Phones get the canvas at a readable width and swipe sideways.
   return (
-    <div className="overflow-x-auto pb-1.5 md:overflow-visible md:pb-0">
-      <div role="img" aria-label={t('home.about.image_alt')} className="w-[640px] md:w-full">
-        <EcosystemCanvas layout={ecosystemLayout} labels={labels} animateOnScroll />
-      </div>
+    <div role="img" aria-label={t('home.about.image_alt')}>
+      <EcosystemCanvas layout={ecosystemLayout} labels={labels} animateOnScroll />
     </div>
   )
 }

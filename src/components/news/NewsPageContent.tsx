@@ -37,6 +37,7 @@ export function NewsPageContent({ articles }: NewsPageContentProps) {
                   imageSrc={item.imageSrc}
                   readMoreLabel={t('news.read_more')}
                   href={item.href}
+                  openInDetail
                 />
               </Reveal>
             ))}

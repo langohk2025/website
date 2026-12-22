@@ -58,18 +58,11 @@ function loadYouTubeApi() {
 
   if (!youtubeApiPromise) {
     youtubeApiPromise = new Promise((resolve) => {
-      const finish = () => resolve()
-
-      if (window.YT?.Player) {
-        finish()
-        return
-      }
-
       const previousReady = window.onYouTubeIframeAPIReady
 
       window.onYouTubeIframeAPIReady = () => {
         previousReady?.()
-        finish()
+        resolve()
       }
 
       if (!document.getElementById('youtube-iframe-api')) {
@@ -77,13 +70,6 @@ function loadYouTubeApi() {
         script.id = 'youtube-iframe-api'
         script.src = 'https://www.youtube.com/iframe_api'
         document.head.appendChild(script)
-      } else {
-        const poll = window.setInterval(() => {
-          if (window.YT?.Player) {
-            window.clearInterval(poll)
-            finish()
-          }
-        }, 50)
       }
     })
   }
@@ -108,7 +94,7 @@ export function StoryworldVideoPlayer({ youtubeId, className }: StoryworldVideoP
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(80)
   const [isMuted, setIsMuted] = useState(false)
-  const [showPoster, setShowPoster] = useState(true)
+  const [hasStarted, setHasStarted] = useState(false)
 
   const posterSrc = `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
 
@@ -151,7 +137,6 @@ export function StoryworldVideoPlayer({ youtubeId, className }: StoryworldVideoP
             if (ended) {
               setIsPlaying(false)
               setCurrentTime(0)
-              setShowPoster(true)
               target.seekTo(0, true)
               target.pauseVideo()
             }
@@ -200,7 +185,7 @@ export function StoryworldVideoPlayer({ youtubeId, className }: StoryworldVideoP
 
   const togglePlayback = () => {
     const player = playerRef.current
-    if (!player || !isReady) return
+    if (!player) return
 
     if (isPlaying) {
       player.pauseVideo()
@@ -208,7 +193,7 @@ export function StoryworldVideoPlayer({ youtubeId, className }: StoryworldVideoP
       return
     }
 
-    setShowPoster(false)
+    setHasStarted(true)
     player.playVideo()
     setIsPlaying(true)
   }
@@ -261,27 +246,9 @@ export function StoryworldVideoPlayer({ youtubeId, className }: StoryworldVideoP
         className
       )}
     >
-      <div className="relative aspect-[592/443] w-full overflow-hidden bg-black">
-        <div
-          ref={mountRef}
-          className={cn(
-            'absolute inset-0 h-full w-full',
-            showPoster && 'pointer-events-none invisible'
-          )}
-        />
-        {!showPoster && (
-          <>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-14 bg-gradient-to-b from-black to-transparent"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-black to-transparent"
-            />
-          </>
-        )}
-        {showPoster && (
+      <div className="relative aspect-[592/443] w-full bg-black">
+        <div ref={mountRef} className="absolute inset-0 h-full w-full" />
+        {!hasStarted && (
           <button
             type="button"
             onClick={togglePlayback}

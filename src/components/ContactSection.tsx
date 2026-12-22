@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Mail, MapPin, Phone, Send, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { PageContainer, Section } from '@/components/ui/section'
 import { PressableButton, Reveal } from '@/components/ui/motion'
@@ -17,6 +17,7 @@ type FormState = {
   phone: string
   role: string
   organization: string
+  details: string
 }
 
 const initialFormState: FormState = {
@@ -26,7 +27,10 @@ const initialFormState: FormState = {
   phone: '',
   role: '',
   organization: '',
+  details: '',
 }
+
+const whatsappUrl = 'https://wa.me/85263156350'
 
 export default function ContactSection() {
   const { t } = useLanguage()
@@ -39,7 +43,7 @@ export default function ContactSection() {
 
   const contactItems = [
     { icon: Mail, label: 'info@lango.ai', href: 'mailto:info@lango.ai' },
-    { icon: Phone, label: '+852 9354 1948', href: 'https://wa.me/85293541948' },
+    { icon: Phone, label: '+852 6315 6350', href: whatsappUrl },
     { icon: MapPin, label: t('home.contact.location') },
   ]
 
@@ -117,18 +121,18 @@ export default function ContactSection() {
                   <P3 className="text-xs text-[#ddd6ff] lg:text-base">{t('home.contact.info_desc')}</P3>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-4 lg:mt-10 lg:gap-5">
+                <div className="mt-6 flex flex-row flex-wrap gap-4 lg:mt-10 lg:flex-col lg:gap-5">
                   {contactItems.map((item) => (
-                    <div key={item.label} className="flex min-w-0 items-center gap-3 lg:gap-4">
+                    <div key={item.label} className="flex min-w-0 flex-1 items-center gap-3 lg:gap-4">
                       <div className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-white/15 lg:size-12 lg:rounded-[18px]">
                         <item.icon className="size-4 text-bg-100 lg:size-5" />
                       </div>
                       {item.href ? (
-                        <a href={item.href} className="break-words font-inter text-sm text-[#ddd6ff] hover:text-white lg:text-base">
+                        <a href={item.href} className="truncate font-inter text-xs text-[#ddd6ff] hover:text-white lg:text-base">
                           {item.label}
                         </a>
                       ) : (
-                        <span className="font-inter text-sm text-[#ddd6ff] lg:text-base">{item.label}</span>
+                        <span className="font-inter text-xs text-[#ddd6ff] lg:text-base">{item.label}</span>
                       )}
                     </div>
                   ))}
@@ -155,6 +159,23 @@ export default function ContactSection() {
                 className="flex flex-1 flex-col gap-4 p-6 lg:gap-5 lg:p-[41px]"
                 onSubmit={handleSubmit}
               >
+                <a
+                  href={whatsappUrl}
+                  className="flex min-h-14 items-center gap-3 rounded-[14px] border border-green-200 bg-green-50 p-4 text-green-900 transition-colors hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 lg:gap-4"
+                >
+                  <MessageCircle aria-hidden="true" className="size-6 shrink-0" />
+                  <span className="min-w-0 flex-1 font-inter">
+                    <span className="block text-sm font-semibold lg:text-base">
+                      {t('home.contact.student_title')}
+                    </span>
+                    <span className="mt-1 block text-sm">
+                      {t('home.contact.student_whatsapp')}
+                    </span>
+                    <span className="mt-1 block text-sm">+852 6315 6350</span>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="size-5 shrink-0" />
+                </a>
+
                 <input
                   type="text"
                   name="website"
@@ -169,12 +190,16 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField
                     label={t('home.contact.first_name')}
+                    hint={t('home.contact.first_name_hint')}
+                    placeholder={t('home.contact.first_name_placeholder')}
                     required
                     value={form.firstName}
                     onChange={(value) => updateField('firstName', value)}
                   />
                   <FormField
                     label={t('home.contact.last_name')}
+                    hint={t('home.contact.last_name_hint')}
+                    placeholder={t('home.contact.last_name_placeholder')}
                     required
                     value={form.lastName}
                     onChange={(value) => updateField('lastName', value)}
@@ -182,6 +207,8 @@ export default function ContactSection() {
                 </div>
                 <FormField
                   label={t('home.contact.email')}
+                  hint={t('home.contact.email_hint')}
+                  placeholder={t('home.contact.email_placeholder')}
                   type="email"
                   required
                   value={form.email}
@@ -190,12 +217,16 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField
                     label={t('home.contact.phone')}
+                    hint={t('home.contact.phone_hint')}
+                    placeholder={t('home.contact.phone_placeholder')}
                     type="tel"
                     value={form.phone}
                     onChange={(value) => updateField('phone', value)}
                   />
                   <FormField
                     label={t('home.contact.role')}
+                    hint={t('home.contact.role_hint')}
+                    placeholder={t('home.contact.role_placeholder')}
                     required
                     value={form.role}
                     onChange={(value) => updateField('role', value)}
@@ -203,9 +234,19 @@ export default function ContactSection() {
                 </div>
                 <FormField
                   label={t('home.contact.organization')}
+                  hint={t('home.contact.organization_hint')}
+                  placeholder={t('home.contact.organization_placeholder')}
                   required
                   value={form.organization}
                   onChange={(value) => updateField('organization', value)}
+                />
+                <FormField
+                  label={t('home.contact.details')}
+                  hint={t('home.contact.details_hint')}
+                  placeholder={t('home.contact.details_placeholder')}
+                  multiline
+                  value={form.details}
+                  onChange={(value) => updateField('details', value)}
                 />
 
                 <div className="flex flex-wrap gap-8 pt-2">
@@ -279,33 +320,60 @@ export default function ContactSection() {
 
 function FormField({
   label,
+  hint,
+  placeholder,
   type = 'text',
   required,
+  multiline,
   value,
   onChange,
 }: {
   label: string
+  hint?: string
+  placeholder?: string
   type?: string
   required?: boolean
+  multiline?: boolean
   value: string
   onChange: (value: string) => void
 }) {
+  const fieldClassName = cn(
+    'rounded-[11px] border border-[#e2e8f0] bg-font-100 px-3 lg:rounded-[18px] lg:bg-bg-100 lg:px-4',
+    'font-inter text-sm text-font-600 outline-none lg:text-base',
+    'placeholder:text-font-400/80',
+    'transition-[border-color,box-shadow] duration-200',
+    'focus:border-brand-400 focus:ring-2 focus:ring-brand-300/30',
+    multiline
+      ? 'min-h-[96px] resize-y py-2.5 lg:min-h-[140px] lg:py-3.5'
+      : 'h-10 lg:h-[59px]'
+  )
+
   return (
     <div className="flex flex-col gap-1">
       <label className="font-inter text-xs text-font-600 lg:text-base">{label}</label>
-      <input
-        type={type}
-        required={required}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={cn(
-          'h-10 rounded-[11px] border border-[#e2e8f0] bg-font-100 px-3 lg:h-[59px] lg:rounded-[18px] lg:bg-bg-100 lg:px-4',
-          // 16px on phones: iOS Safari zooms into fields with smaller text when tapped.
-          'font-inter text-base text-font-600 outline-none',
-          'transition-[border-color,box-shadow] duration-200',
-          'focus:border-brand-400 focus:ring-2 focus:ring-brand-300/30'
-        )}
-      />
+      {hint ? (
+        <p className="font-inter text-[11px] leading-relaxed text-font-400 lg:text-sm">{hint}</p>
+      ) : null}
+      {multiline ? (
+        <textarea
+          required={required}
+          value={value}
+          maxLength={4000}
+          rows={4}
+          placeholder={placeholder}
+          onChange={(event) => onChange(event.target.value)}
+          className={fieldClassName}
+        />
+      ) : (
+        <input
+          type={type}
+          required={required}
+          value={value}
+          placeholder={placeholder}
+          onChange={(event) => onChange(event.target.value)}
+          className={fieldClassName}
+        />
+      )}
     </div>
   )
 }

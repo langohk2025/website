@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { Reveal } from '@/components/ui/motion'
 import { H4, ProductBody } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
@@ -12,6 +13,8 @@ type ProductFeatureRowProps = {
 }
 
 function ProductImage({ feature }: ProductFeatureRowProps) {
+  const { t } = useLanguage()
+
   return (
     <div
       className="mx-auto shrink-0 lg:mx-0"
@@ -22,7 +25,7 @@ function ProductImage({ feature }: ProductFeatureRowProps) {
     >
       <Image
         src={feature.imageSrc}
-        alt={feature.imageAlt}
+        alt={t(feature.imageAltKey)}
         width={feature.imageWidth}
         height={feature.imageHeight}
         className={cn('h-auto w-full object-contain', feature.imageClassName)}
@@ -33,10 +36,12 @@ function ProductImage({ feature }: ProductFeatureRowProps) {
 }
 
 function ProductCopy({ feature }: ProductFeatureRowProps) {
+  const { t } = useLanguage()
+
   const content = (
     <>
-      <H4>{feature.title}</H4>
-      <ProductBody>{feature.description}</ProductBody>
+      <H4>{t(feature.titleKey)}</H4>
+      <ProductBody>{t(feature.descKey)}</ProductBody>
     </>
   )
 

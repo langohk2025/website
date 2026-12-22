@@ -25,7 +25,6 @@ export default function ExamFaq({ items }: ExamFaqProps) {
     <div className="flex w-full flex-col gap-4">
       {items.map((item, index) => {
         const isOpen = openIndex === index
-        const question = t(item.questionKey)
 
         return (
           <GlassCard key={item.questionKey} hover={false} className="overflow-hidden p-0">
@@ -36,7 +35,7 @@ export default function ExamFaq({ items }: ExamFaqProps) {
               aria-expanded={isOpen}
             >
               <Label3 as="span" className="text-font-600">
-                {question}
+                {t(item.questionKey)}
               </Label3>
               <ChevronDown
                 className={cn(

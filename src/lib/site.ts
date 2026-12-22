@@ -46,6 +46,11 @@ export const INTERNATIONAL_SCHOOLS_PATH = '/international-schools/' as const
 /** Data privacy & child safeguarding trust page (trailing slash). */
 export const TRUST_PATH = '/trust/' as const
 
+/** Language tracks. Mandarin is the default Languages landing page. */
+export const LANGUAGES_PATH = '/languages/' as const
+export const MANDARIN_PATH = LANGUAGES_PATH
+export const ENGLISH_TRACK_PATH = '/languages/english/' as const
+
 /** Public routes included in the sitemap (trailing-slash paths). */
 export const PUBLIC_STATIC_PATHS = [
   '/',
@@ -53,6 +58,8 @@ export const PUBLIC_STATIC_PATHS = [
   INTERNATIONAL_SCHOOLS_PATH,
   '/storyworld/',
   SPM_EXAM_PATH,
+  LANGUAGES_PATH,
+  ENGLISH_TRACK_PATH,
   '/news/',
   TRUST_PATH,
   '/privacy-policy/',
@@ -77,3 +84,10 @@ export function absoluteUrl(path = '/'): string {
   const pathname = withTrailingSlash(path)
   return pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`
 }
+
+/** Lango App entry points. */
+export const LANGO_APP_LINKS = {
+  web: 'https://app.lango.ai',
+  android: 'https://play.google.com/store/apps/details?id=com.nexsoftech.lango3',
+  ios: 'https://apps.apple.com/us/app/lango-app/id6805812320',
+} as const
